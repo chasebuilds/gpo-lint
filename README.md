@@ -179,6 +179,8 @@ The first entry of the demo `Registry.pol` starts at byte 8 and the next at byte
 
 ## Honest limits
 
+- **Never queries a domain.** It only reads exported files you give it; it never runs `Get-GPOReport`, `gpresult` or LDAP queries itself.
+- **Not affiliated with Microsoft.** Group Policy is a Microsoft feature; this is an independent tool, and Microsoft Learn pages are cited only as references.
 - **Approximate RSoP only.** No site links, no local GPO, no slow-link detection, no loopback processing, no per-extension quirks (for example, Group Policy Preferences items that merge rather than replace).
 - **WMI filters and security filtering are reported, not evaluated.** A GPO filtered to one group is treated as applying to the whole container.
 - **Account policies.** Password and lockout settings only govern domain accounts when linked at the domain; on OU-linked GPOs they affect local accounts. gpo-lint reports them wherever they appear.
