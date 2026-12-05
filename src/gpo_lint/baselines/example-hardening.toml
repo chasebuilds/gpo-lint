@@ -1,0 +1,75 @@
+# example-hardening: illustrative thresholds only.
+# This profile is NOT a CIS Benchmark or a Microsoft security baseline. Copy it, then set the
+# values to whatever benchmark your organization has chosen.
+
+name = "example-hardening"
+description = "Illustrative hardening thresholds for demos and as a starting point. Compare against your organization's chosen benchmark."
+
+[account]
+min_password_length = 14
+lockout_threshold_max = 10
+
+[auth]
+lm_compat_min = 5
+
+[groups]
+# Matched against the last part of the principal name (CORP\Domain Users -> Domain Users) and well-known SIDs.
+broad = ["Everyone", "Authenticated Users", "Domain Users", "Users", "Anonymous Logon", "Guests", "Domain Computers", "Interactive"]
+local_admin_max_members = 3
+
+[user_rights]
+sensitive = [
+  "SeDebugPrivilege",
+  "SeBackupPrivilege",
+  "SeRestorePrivilege",
+  "SeTcbPrivilege",
+  "SeImpersonatePrivilege",
+  "SeLoadDriverPrivilege",
+  "SeTakeOwnershipPrivilege",
+]
+# Checked only on GPOs linked to a Domain Controllers OU.
+dc_only = ["SeInteractiveLogonRight", "SeRemoteInteractiveLogonRight"]
+
+# Audit categories every domain and OU should end up with. `legacy` is the basic audit policy
+# name, `subcategory` the advanced audit policy subcategory; either one satisfies the row.
+[[audit]]
+label = "Logon"
+legacy = "AuditLogonEvents"
+subcategory = "Audit Logon"
+success = true
+failure = true
+
+[[audit]]
+label = "Account logon"
+legacy = "AuditAccountLogon"
+subcategory = "Audit Credential Validation"
+success = true
+failure = true
+
+[[audit]]
+label = "Privilege use"
+legacy = "AuditPrivilegeUse"
+subcategory = "Audit Sensitive Privilege Use"
+success = true
+failure = true
+
+[[audit]]
+label = "Process creation"
+legacy = "AuditProcessTracking"
+subcategory = "Audit Process Creation"
+success = true
+failure = false
+
+[[audit]]
+label = "Policy change"
+legacy = "AuditPolicyChange"
+subcategory = "Audit Audit Policy Change"
+success = true
+failure = false
+
+[checks]
+# Check ids to skip, for example ["GPL003"].
+disabled = []
+
+[severity]
+# Override a check's severity, for example GPL070 = "info".

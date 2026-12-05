@@ -1,0 +1,271 @@
+gpo-lint 0.1.0  baseline: example-hardening (illustrative thresholds)
+Inputs: demo/corp-example-gpos.xml, demo/soms.toml, demo/sysvol/{BD64624B-5230-588A-AC50-6CC514DA89C5}/Machine/Registry.pol, demo/sysvol/{D878E80F-1C0B-5DB5-8157-593A1B4FAF3F}/Machine/Microsoft/Windows NT/SecEdit/GptTmpl.inf
+GPOs: 12  Containers: 6  Findings: 46 (high 11, medium 8, low 24, info 3)  Conflicts: 12
+
+HIGH     GPL010  LAN Manager authentication level allows LM or NTLMv1
+         GPO: Kiosk Lockdown  Setting: Network security: LAN Manager authentication level
+         Evidence: LmCompatibilityLevel = 2 (baseline 5); clients may send LM or NTLMv1 responses
+         Fix: Set 'Network security: LAN Manager authentication level' to 'Send NTLMv2 response only. Refuse LM & NTLM' (5) after testing legacy clients.
+
+HIGH     GPL010  LAN Manager authentication level allows LM or NTLMv1
+         GPO: Legacy App Compat  Setting: Network security: LAN Manager authentication level
+         Evidence: LmCompatibilityLevel = 1 (baseline 5); clients may send LM or NTLMv1 responses
+         Fix: Set 'Network security: LAN Manager authentication level' to 'Send NTLMv2 response only. Refuse LM & NTLM' (5) after testing legacy clients.
+
+HIGH     GPL011  LM hash storage allowed
+         GPO: Legacy App Compat  Setting: Network security: Do not store LAN Manager hash value on next password change
+         Evidence: NoLMHash = 0 (from demo/corp-example-gpos.xml)
+         Fix: Enable 'Do not store LAN Manager hash value on next password change' (NoLMHash=1).
+
+HIGH     GPL014  SMBv1 enabled
+         GPO: Legacy App Compat  Setting: SMBv1 server (LanmanServer SMB1)
+         Evidence: SMB1 = 1 (from demo/corp-example-gpos.xml)
+         Fix: Disable SMBv1 (server SMB1=0, client mrxsmb10 Start=4) after confirming no legacy dependency.
+
+HIGH     GPL015  LDAP server signing not required
+         GPO: Default Domain Controllers Policy  Setting: Domain controller: LDAP server signing requirements
+         Evidence: LDAPServerIntegrity = 1 (2 = require signing)
+         Fix: Set 'Domain controller: LDAP server signing requirements' to 'Require signing' (2).
+
+HIGH     GPL030  WDigest stores logon credentials
+         GPO: Server Baseline  Setting: WDigest authentication (UseLogonCredential)
+         Evidence: UseLogonCredential = 1 (from demo/corp-example-gpos.xml)
+         Fix: Set UseLogonCredential to 0 (or remove it) so WDigest does not cache cleartext credentials.
+
+HIGH     GPL050  Sensitive user right granted to a broad group
+         GPO: Legacy App Compat  Setting: SeImpersonatePrivilege
+         Evidence: SeImpersonatePrivilege includes Everyone
+         Fix: Remove Everyone from SeImpersonatePrivilege; grant it to a dedicated admin group only.
+
+HIGH     GPL050  Sensitive user right granted to a broad group
+         GPO: Server Baseline  Setting: SeDebugPrivilege
+         Evidence: SeDebugPrivilege includes CORP\Domain Users
+         Fix: Remove CORP\Domain Users from SeDebugPrivilege; grant it to a dedicated admin group only.
+
+HIGH     GPL051  Domain controller logon right granted to a broad group
+         GPO: Default Domain Controllers Policy  Setting: SeInteractiveLogonRight
+         Evidence: SeInteractiveLogonRight includes CORP\Domain Users in a GPO linked to Domain Controllers
+         Fix: Remove CORP\Domain Users from SeInteractiveLogonRight on domain controllers; keep it to administrators.
+
+HIGH     GPL060  Broad group added to local Administrators
+         GPO: Helpdesk Local Admin  Setting: Preference group: Administrators (add members)
+         Evidence: Administrators gets CORP\Domain Users
+         Fix: Remove CORP\Domain Users from the local Administrators group; use a dedicated, tiered admin group.
+
+HIGH     GPL060  Broad group added to local Administrators
+         GPO: Legacy App Compat  Setting: Restricted group: Administrators
+         Evidence: Administrators gets Authenticated Users
+         Fix: Remove Authenticated Users from the local Administrators group; use a dedicated, tiered admin group.
+
+MEDIUM   GPL001  Minimum password length below baseline
+         GPO: Default Domain Policy  Setting: MinimumPasswordLength
+         Evidence: MinimumPasswordLength = 8 (baseline 14)
+         Fix: Raise Minimum password length to at least 14 (or the value your benchmark sets) in the domain password policy.
+
+MEDIUM   GPL004  Account lockout threshold off or very high
+         GPO: Default Domain Policy  Setting: LockoutBadCount
+         Evidence: LockoutBadCount = 0 (lockout disabled)
+         Fix: Set Account lockout threshold to a value between 1 and 10 with a reset window.
+
+MEDIUM   GPL010  LAN Manager authentication level allows LM or NTLMv1
+         GPO: Workstation Baseline  Setting: Network security: LAN Manager authentication level
+         Evidence: LmCompatibilityLevel = 3 (baseline 5); domain controllers still accept LM and NTLMv1
+         Fix: Set 'Network security: LAN Manager authentication level' to 'Send NTLMv2 response only. Refuse LM & NTLM' (5) after testing legacy clients.
+
+MEDIUM   GPL012  SMB server signing not required
+         GPO: Legacy App Compat  Setting: Microsoft network server: Digitally sign communications (always)
+         Evidence: RequireSecuritySignature (server) = 0 (from demo/corp-example-gpos.xml)
+         Fix: Enable 'Microsoft network server: Digitally sign communications (always)'.
+
+MEDIUM   GPL020  Anonymous enumeration of SAM accounts allowed
+         GPO: Legacy App Compat  Setting: Network access: Do not allow anonymous enumeration of SAM accounts
+         Evidence: RestrictAnonymousSAM = 0 (from demo/sysvol/{D878E80F-1C0B-5DB5-8157-593A1B4FAF3F}/Machine/Microsoft/Windows NT/SecEdit/GptTmpl.inf)
+         Fix: Enable 'Do not allow anonymous enumeration of SAM accounts' (RestrictAnonymousSAM=1).
+
+MEDIUM   GPL023  Anonymous SID/name translation allowed
+         GPO: Legacy App Compat  Setting: LSAAnonymousNameLookup
+         Evidence: LSAAnonymousNameLookup = 1
+         Fix: Disable 'Allow anonymous SID/Name translation'.
+
+MEDIUM   GPL031  LSA protection (RunAsPPL) turned off
+         GPO: Legacy App Compat  Setting: LSA protection (RunAsPPL)
+         Evidence: RunAsPPL = 0 (from demo/corp-example-gpos.xml)
+         Fix: Set RunAsPPL to 1 after testing LSA plug-ins and drivers for compatibility.
+
+MEDIUM   GPL040  Audit policy below baseline
+         GPO: Default Domain Policy  Setting: AuditAccountLogon  at corp.example; corp.example/Domain Controllers; corp.example/Servers; corp.example/Servers/Legacy; corp.example/Workstations
+         Evidence: Effective value 'Success'; baseline wants Success and Failure
+         Fix: Configure Account logon auditing for Success and Failure in a GPO that reaches this container.
+
+LOW      GPL004  Account lockout threshold off or very high
+         GPO: Legacy App Compat  Setting: LockoutBadCount
+         Evidence: LockoutBadCount = 50 (baseline at most 10)
+         Fix: Set Account lockout threshold to a value between 1 and 10 with a reset window.
+
+LOW      GPL017  LDAP signing or channel binding not configured for domain controllers
+         GPO: (not configured)  Setting: Domain controller: LDAP server channel binding token requirements  at corp.example/Domain Controllers
+         Evidence: No applied GPO sets this value
+         Fix: Configure LDAP signing and channel binding in a GPO linked to the Domain Controllers OU.
+
+LOW      GPL021  Anonymous enumeration of SAM accounts and shares allowed
+         GPO: Legacy App Compat  Setting: Network access: Do not allow anonymous enumeration of SAM accounts and shares
+         Evidence: RestrictAnonymous = 0 (from demo/corp-example-gpos.xml)
+         Fix: Enable 'Do not allow anonymous enumeration of SAM accounts and shares' (RestrictAnonymous=1).
+
+LOW      GPL040  Audit policy below baseline
+         GPO: (not configured)  Setting: Account logon  at corp.example/Workstations/Kiosks
+         Evidence: No GPO in scope sets AuditAccountLogon; baseline wants Success and Failure
+         Fix: Configure Account logon auditing for Success and Failure in a GPO that reaches this container.
+
+LOW      GPL040  Audit policy below baseline
+         GPO: (not configured)  Setting: Logon  at corp.example/Workstations/Kiosks
+         Evidence: No GPO in scope sets AuditLogonEvents; baseline wants Success and Failure
+         Fix: Configure Logon auditing for Success and Failure in a GPO that reaches this container.
+
+LOW      GPL040  Audit policy below baseline
+         GPO: (not configured)  Setting: Policy change  at corp.example/Workstations/Kiosks
+         Evidence: No GPO in scope sets AuditPolicyChange; baseline wants Success
+         Fix: Configure Policy change auditing for Success in a GPO that reaches this container.
+
+LOW      GPL040  Audit policy below baseline
+         GPO: (not configured)  Setting: Privilege use  at corp.example; corp.example/Servers; corp.example/Servers/Legacy; corp.example/Workstations; corp.example/Workstations/Kiosks
+         Evidence: No GPO in scope sets AuditPrivilegeUse; baseline wants Success and Failure
+         Fix: Configure Privilege use auditing for Success and Failure in a GPO that reaches this container.
+
+LOW      GPL041  Process creation events lack the command line
+         GPO: (not configured)  Setting: Include command line in process creation events  at corp.example; corp.example/Domain Controllers; corp.example/Servers; corp.example/Servers/Legacy; corp.example/Workstations; corp.example/Workstations/Kiosks
+         Evidence: Process creation is audited but ProcessCreationIncludeCmdLine_Enabled is not set
+         Fix: Enable 'Include command line in process creation events' (ProcessCreationIncludeCmdLine_Enabled=1).
+
+LOW      GPL061  Local Administrators membership sprawl
+         GPO: (effective)  Setting: Local Administrators  at corp.example/Workstations
+         Evidence: 6 principals added (limit 3): CORP\Desktop Support (via Helpdesk Local Admin); CORP\Domain Admins (via Workstation Baseline); CORP\Domain Users (via Helpdesk Local Admin); CORP\Field Techs (via Helpdesk Local Admin); CORP\Helpdesk (via Helpdesk Local Admin); CORP\Workstation Admins (via Workstation Baseline)
+         Fix: Consolidate local admin rights into one managed group per tier (or a LAPS-managed account).
+
+LOW      GPL070  GPO is not linked anywhere
+         GPO: Old Printer Mapping  Setting: (links)
+         Evidence: No LinksTo entries in the report
+         Fix: Link the GPO where it is needed, or back it up and delete it.
+
+LOW      GPL072  GPO has no settings
+         GPO: Empty Test GPO  Setting: (settings)
+         Evidence: No computer or user settings
+         Fix: Delete the GPO or add the intended settings.
+
+LOW      GPL073  Both GPO sections are disabled
+         GPO: Retired Pilot  Setting: (status)
+         Evidence: Computer and user configuration are both disabled
+         Fix: Delete the GPO or re-enable the section that holds its settings.
+
+LOW      GPL075  Conflicting values for the same setting
+         GPO: CORP Security Baseline  Setting: MinimumPasswordLength  at corp.example, corp.example/Domain Controllers, corp.example/Servers, corp.example/Servers/Legacy, corp.example/Workstations
+         Evidence: 'CORP Security Baseline' wins with 14; 'Default Domain Policy' sets 8 at corp.example ('CORP Security Baseline' is linked Enforced at corp.example, so it cannot be overridden by 'Default Domain Policy')
+         Fix: Pick one owner for this setting and remove it from the other GPO(s).
+
+LOW      GPL075  Conflicting values for the same setting
+         GPO: CORP Security Baseline  Setting: Audit Process Creation  at corp.example/Servers, corp.example/Servers/Legacy
+         Evidence: 'CORP Security Baseline' wins with Success; 'Server Baseline' sets No auditing at corp.example/Servers ('CORP Security Baseline' is linked Enforced at corp.example, so it cannot be overridden by 'Server Baseline')
+         Fix: Pick one owner for this setting and remove it from the other GPO(s).
+
+LOW      GPL075  Conflicting values for the same setting
+         GPO: CORP Security Baseline  Setting: WDigest authentication (UseLogonCredential)  at corp.example/Servers, corp.example/Servers/Legacy
+         Evidence: 'CORP Security Baseline' wins with 0; 'Server Baseline' sets 1 at corp.example/Servers ('CORP Security Baseline' is linked Enforced at corp.example, so it cannot be overridden by 'Server Baseline')
+         Fix: Pick one owner for this setting and remove it from the other GPO(s).
+
+LOW      GPL075  Conflicting values for the same setting
+         GPO: CORP Security Baseline  Setting: LSA protection (RunAsPPL)  at corp.example/Servers/Legacy
+         Evidence: 'CORP Security Baseline' wins with 1; 'Legacy App Compat' sets 0 at corp.example/Servers/Legacy ('CORP Security Baseline' is linked Enforced at corp.example, so it cannot be overridden by 'Legacy App Compat')
+         Fix: Pick one owner for this setting and remove it from the other GPO(s).
+
+LOW      GPL075  Conflicting values for the same setting
+         GPO: CORP Security Baseline  Setting: Microsoft network server: Digitally sign communications (always)  at corp.example/Servers/Legacy
+         Evidence: 'CORP Security Baseline' wins with 1; 'Legacy App Compat' sets 0 at corp.example/Servers/Legacy ('CORP Security Baseline' is linked Enforced at corp.example, so it cannot be overridden by 'Legacy App Compat')
+         Fix: Pick one owner for this setting and remove it from the other GPO(s).
+
+LOW      GPL075  Conflicting values for the same setting
+         GPO: CORP Security Baseline  Setting: Network access: Do not allow anonymous enumeration of SAM accounts  at corp.example/Servers/Legacy
+         Evidence: 'CORP Security Baseline' wins with 1; 'Legacy App Compat' sets 0 at corp.example/Servers/Legacy ('CORP Security Baseline' is linked Enforced at corp.example, so it cannot be overridden by 'Legacy App Compat')
+         Fix: Pick one owner for this setting and remove it from the other GPO(s).
+
+LOW      GPL075  Conflicting values for the same setting
+         GPO: CORP Security Baseline  Setting: Network security: Do not store LAN Manager hash value on next password change  at corp.example/Servers/Legacy
+         Evidence: 'CORP Security Baseline' wins with 1; 'Legacy App Compat' sets 0 at corp.example/Servers/Legacy ('CORP Security Baseline' is linked Enforced at corp.example, so it cannot be overridden by 'Legacy App Compat')
+         Fix: Pick one owner for this setting and remove it from the other GPO(s).
+
+LOW      GPL075  Conflicting values for the same setting
+         GPO: CORP Security Baseline  Setting: Network security: LAN Manager authentication level  at corp.example/Servers/Legacy
+         Evidence: 'CORP Security Baseline' wins with 5; 'Legacy App Compat' sets 1 at corp.example/Servers/Legacy ('CORP Security Baseline' is linked Enforced at corp.example, so it cannot be overridden by 'Legacy App Compat')
+         Fix: Pick one owner for this setting and remove it from the other GPO(s).
+
+LOW      GPL075  Conflicting values for the same setting
+         GPO: CORP Security Baseline  Setting: Network security: LAN Manager authentication level  at corp.example/Workstations
+         Evidence: 'CORP Security Baseline' wins with 5; 'Workstation Baseline' sets 3 at corp.example/Workstations ('CORP Security Baseline' is linked Enforced at corp.example, so it cannot be overridden by 'Workstation Baseline')
+         Fix: Pick one owner for this setting and remove it from the other GPO(s).
+
+LOW      GPL075  Conflicting values for the same setting
+         GPO: CORP Security Baseline  Setting: Network security: LAN Manager authentication level  at corp.example/Workstations/Kiosks
+         Evidence: 'CORP Security Baseline' wins with 5; 'Kiosk Lockdown' sets 2 at corp.example/Workstations/Kiosks ('CORP Security Baseline' is linked Enforced at corp.example, so it cannot be overridden by 'Kiosk Lockdown')
+         Fix: Pick one owner for this setting and remove it from the other GPO(s).
+
+LOW      GPL075  Conflicting values for the same setting
+         GPO: Default Domain Controllers Policy  Setting: Domain controller: LDAP server signing requirements  at corp.example/Domain Controllers
+         Evidence: 'Default Domain Controllers Policy' wins with 1; 'DC Hardening' sets 2 at corp.example/Domain Controllers (both are linked at corp.example/Domain Controllers; link order 1 beats link order 2)
+         Fix: Pick one owner for this setting and remove it from the other GPO(s).
+
+LOW      GPL075  Conflicting values for the same setting
+         GPO: Legacy App Compat  Setting: LockoutBadCount  at corp.example/Servers/Legacy
+         Evidence: 'Legacy App Compat' wins with 50; 'Default Domain Policy' sets 0 at corp.example ('Legacy App Compat' is linked closer to the target (corp.example/Servers/Legacy) and is applied after 'Default Domain Policy' at corp.example)
+         Fix: Pick one owner for this setting and remove it from the other GPO(s).
+
+INFO     GPL003  Passwords never expire
+         GPO: Default Domain Policy  Setting: MaximumPasswordAge
+         Evidence: MaximumPasswordAge = 0 (never expires); no compensating control is recorded in the GPO
+         Fix: Document the compensating control (MFA, banned passwords, passphrases) or set a maximum age.
+
+INFO     GPL071  GPO link is disabled
+         GPO: Empty Test GPO  Setting: (link)  at corp.example/Workstations
+         Evidence: Link to corp.example/Workstations is disabled
+         Fix: Re-enable the link if it is still needed, otherwise remove it.
+
+INFO     GPL074  Settings in a disabled section are ignored
+         GPO: Kiosk Lockdown  Setting: (user section)
+         Evidence: 1 user setting(s) in a disabled section
+         Fix: Re-enable the section or move the settings to an active GPO.
+
+Conflicts (approximate precedence):
+  Audit Process Creation [computer] in corp.example/Servers, corp.example/Servers/Legacy
+    winner: CORP Security Baseline = Success (linked at corp.example)
+    loses:  Server Baseline = No auditing (linked at corp.example/Servers); 'CORP Security Baseline' is linked Enforced at corp.example, so it cannot be overridden by 'Server Baseline'
+  Domain controller: LDAP server signing requirements [computer] in corp.example/Domain Controllers
+    winner: Default Domain Controllers Policy = 1 (linked at corp.example/Domain Controllers)
+    loses:  DC Hardening = 2 (linked at corp.example/Domain Controllers); both are linked at corp.example/Domain Controllers; link order 1 beats link order 2
+  LockoutBadCount [computer] in corp.example/Servers/Legacy
+    winner: Legacy App Compat = 50 (linked at corp.example/Servers/Legacy)
+    loses:  Default Domain Policy = 0 (linked at corp.example); 'Legacy App Compat' is linked closer to the target (corp.example/Servers/Legacy) and is applied after 'Default Domain Policy' at corp.example
+  LSA protection (RunAsPPL) [computer] in corp.example/Servers/Legacy
+    winner: CORP Security Baseline = 1 (linked at corp.example)
+    loses:  Legacy App Compat = 0 (linked at corp.example/Servers/Legacy); 'CORP Security Baseline' is linked Enforced at corp.example, so it cannot be overridden by 'Legacy App Compat'
+  Microsoft network server: Digitally sign communications (always) [computer] in corp.example/Servers/Legacy
+    winner: CORP Security Baseline = 1 (linked at corp.example)
+    loses:  Legacy App Compat = 0 (linked at corp.example/Servers/Legacy); 'CORP Security Baseline' is linked Enforced at corp.example, so it cannot be overridden by 'Legacy App Compat'
+  MinimumPasswordLength [computer] in corp.example, corp.example/Domain Controllers, corp.example/Servers, corp.example/Servers/Legacy, corp.example/Workstations
+    winner: CORP Security Baseline = 14 (linked at corp.example)
+    loses:  Default Domain Policy = 8 (linked at corp.example); 'CORP Security Baseline' is linked Enforced at corp.example, so it cannot be overridden by 'Default Domain Policy'
+  Network access: Do not allow anonymous enumeration of SAM accounts [computer] in corp.example/Servers/Legacy
+    winner: CORP Security Baseline = 1 (linked at corp.example)
+    loses:  Legacy App Compat = 0 (linked at corp.example/Servers/Legacy); 'CORP Security Baseline' is linked Enforced at corp.example, so it cannot be overridden by 'Legacy App Compat'
+  Network security: Do not store LAN Manager hash value on next password change [computer] in corp.example/Servers/Legacy
+    winner: CORP Security Baseline = 1 (linked at corp.example)
+    loses:  Legacy App Compat = 0 (linked at corp.example/Servers/Legacy); 'CORP Security Baseline' is linked Enforced at corp.example, so it cannot be overridden by 'Legacy App Compat'
+  Network security: LAN Manager authentication level [computer] in corp.example/Servers/Legacy
+    winner: CORP Security Baseline = 5 (linked at corp.example)
+    loses:  Legacy App Compat = 1 (linked at corp.example/Servers/Legacy); 'CORP Security Baseline' is linked Enforced at corp.example, so it cannot be overridden by 'Legacy App Compat'
+  Network security: LAN Manager authentication level [computer] in corp.example/Workstations
+    winner: CORP Security Baseline = 5 (linked at corp.example)
+    loses:  Workstation Baseline = 3 (linked at corp.example/Workstations); 'CORP Security Baseline' is linked Enforced at corp.example, so it cannot be overridden by 'Workstation Baseline'
+  Network security: LAN Manager authentication level [computer] in corp.example/Workstations/Kiosks
+    winner: CORP Security Baseline = 5 (linked at corp.example)
+    loses:  Kiosk Lockdown = 2 (linked at corp.example/Workstations/Kiosks); 'CORP Security Baseline' is linked Enforced at corp.example, so it cannot be overridden by 'Kiosk Lockdown'
+  WDigest authentication (UseLogonCredential) [computer] in corp.example/Servers, corp.example/Servers/Legacy
+    winner: CORP Security Baseline = 0 (linked at corp.example)
+    loses:  Server Baseline = 1 (linked at corp.example/Servers); 'CORP Security Baseline' is linked Enforced at corp.example, so it cannot be overridden by 'Server Baseline'

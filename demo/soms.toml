@@ -1,0 +1,19 @@
+# Link order and Block Inheritance are not part of Get-GPOReport output.
+# gpo-lint reads them from a sidecar like this one (export them with Get-GPInheritance).
+# links: GPO names (or GUIDs) in link order, first = link order 1.
+
+[[som]]
+path = "corp.example"
+links = ["CORP Security Baseline", "Default Domain Policy"]
+
+[[som]]
+path = "corp.example/Domain Controllers"
+links = ["Default Domain Controllers Policy", "DC Hardening"]
+
+[[som]]
+path = "corp.example/Workstations"
+links = ["Helpdesk Local Admin", "Workstation Baseline", "Empty Test GPO"]
+
+[[som]]
+path = "corp.example/Workstations/Kiosks"
+block_inheritance = true

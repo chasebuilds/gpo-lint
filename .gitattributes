@@ -1,0 +1,5 @@
+* text=auto eol=lf
+*.png binary
+*.pol binary
+# GptTmpl.inf samples are UTF-16LE with CRLF; keep their bytes exactly as committed.
+*.inf -text

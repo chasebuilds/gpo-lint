@@ -1,0 +1,2991 @@
+{
+  "baseline": {
+    "description": "Illustrative hardening thresholds for demos and as a starting point. Compare against your organization's chosen benchmark.",
+    "name": "example-hardening"
+  },
+  "conflicts": [
+    {
+      "losers": [
+        {
+          "gpo": "Server Baseline",
+          "linked_at": "corp.example/Servers",
+          "value": "No auditing",
+          "why": "'CORP Security Baseline' is linked Enforced at corp.example, so it cannot be overridden by 'Server Baseline'"
+        }
+      ],
+      "section": "computer",
+      "setting": "Audit Process Creation",
+      "soms": [
+        "corp.example/Servers",
+        "corp.example/Servers/Legacy"
+      ],
+      "winner": {
+        "gpo": "CORP Security Baseline",
+        "linked_at": "corp.example",
+        "value": "Success"
+      }
+    },
+    {
+      "losers": [
+        {
+          "gpo": "DC Hardening",
+          "linked_at": "corp.example/Domain Controllers",
+          "value": "2",
+          "why": "both are linked at corp.example/Domain Controllers; link order 1 beats link order 2"
+        }
+      ],
+      "section": "computer",
+      "setting": "Domain controller: LDAP server signing requirements",
+      "soms": [
+        "corp.example/Domain Controllers"
+      ],
+      "winner": {
+        "gpo": "Default Domain Controllers Policy",
+        "linked_at": "corp.example/Domain Controllers",
+        "value": "1"
+      }
+    },
+    {
+      "losers": [
+        {
+          "gpo": "Default Domain Policy",
+          "linked_at": "corp.example",
+          "value": "0",
+          "why": "'Legacy App Compat' is linked closer to the target (corp.example/Servers/Legacy) and is applied after 'Default Domain Policy' at corp.example"
+        }
+      ],
+      "section": "computer",
+      "setting": "LockoutBadCount",
+      "soms": [
+        "corp.example/Servers/Legacy"
+      ],
+      "winner": {
+        "gpo": "Legacy App Compat",
+        "linked_at": "corp.example/Servers/Legacy",
+        "value": "50"
+      }
+    },
+    {
+      "losers": [
+        {
+          "gpo": "Legacy App Compat",
+          "linked_at": "corp.example/Servers/Legacy",
+          "value": "0",
+          "why": "'CORP Security Baseline' is linked Enforced at corp.example, so it cannot be overridden by 'Legacy App Compat'"
+        }
+      ],
+      "section": "computer",
+      "setting": "LSA protection (RunAsPPL)",
+      "soms": [
+        "corp.example/Servers/Legacy"
+      ],
+      "winner": {
+        "gpo": "CORP Security Baseline",
+        "linked_at": "corp.example",
+        "value": "1"
+      }
+    },
+    {
+      "losers": [
+        {
+          "gpo": "Legacy App Compat",
+          "linked_at": "corp.example/Servers/Legacy",
+          "value": "0",
+          "why": "'CORP Security Baseline' is linked Enforced at corp.example, so it cannot be overridden by 'Legacy App Compat'"
+        }
+      ],
+      "section": "computer",
+      "setting": "Microsoft network server: Digitally sign communications (always)",
+      "soms": [
+        "corp.example/Servers/Legacy"
+      ],
+      "winner": {
+        "gpo": "CORP Security Baseline",
+        "linked_at": "corp.example",
+        "value": "1"
+      }
+    },
+    {
+      "losers": [
+        {
+          "gpo": "Default Domain Policy",
+          "linked_at": "corp.example",
+          "value": "8",
+          "why": "'CORP Security Baseline' is linked Enforced at corp.example, so it cannot be overridden by 'Default Domain Policy'"
+        }
+      ],
+      "section": "computer",
+      "setting": "MinimumPasswordLength",
+      "soms": [
+        "corp.example",
+        "corp.example/Domain Controllers",
+        "corp.example/Servers",
+        "corp.example/Servers/Legacy",
+        "corp.example/Workstations"
+      ],
+      "winner": {
+        "gpo": "CORP Security Baseline",
+        "linked_at": "corp.example",
+        "value": "14"
+      }
+    },
+    {
+      "losers": [
+        {
+          "gpo": "Legacy App Compat",
+          "linked_at": "corp.example/Servers/Legacy",
+          "value": "0",
+          "why": "'CORP Security Baseline' is linked Enforced at corp.example, so it cannot be overridden by 'Legacy App Compat'"
+        }
+      ],
+      "section": "computer",
+      "setting": "Network access: Do not allow anonymous enumeration of SAM accounts",
+      "soms": [
+        "corp.example/Servers/Legacy"
+      ],
+      "winner": {
+        "gpo": "CORP Security Baseline",
+        "linked_at": "corp.example",
+        "value": "1"
+      }
+    },
+    {
+      "losers": [
+        {
+          "gpo": "Legacy App Compat",
+          "linked_at": "corp.example/Servers/Legacy",
+          "value": "0",
+          "why": "'CORP Security Baseline' is linked Enforced at corp.example, so it cannot be overridden by 'Legacy App Compat'"
+        }
+      ],
+      "section": "computer",
+      "setting": "Network security: Do not store LAN Manager hash value on next password change",
+      "soms": [
+        "corp.example/Servers/Legacy"
+      ],
+      "winner": {
+        "gpo": "CORP Security Baseline",
+        "linked_at": "corp.example",
+        "value": "1"
+      }
+    },
+    {
+      "losers": [
+        {
+          "gpo": "Legacy App Compat",
+          "linked_at": "corp.example/Servers/Legacy",
+          "value": "1",
+          "why": "'CORP Security Baseline' is linked Enforced at corp.example, so it cannot be overridden by 'Legacy App Compat'"
+        }
+      ],
+      "section": "computer",
+      "setting": "Network security: LAN Manager authentication level",
+      "soms": [
+        "corp.example/Servers/Legacy"
+      ],
+      "winner": {
+        "gpo": "CORP Security Baseline",
+        "linked_at": "corp.example",
+        "value": "5"
+      }
+    },
+    {
+      "losers": [
+        {
+          "gpo": "Workstation Baseline",
+          "linked_at": "corp.example/Workstations",
+          "value": "3",
+          "why": "'CORP Security Baseline' is linked Enforced at corp.example, so it cannot be overridden by 'Workstation Baseline'"
+        }
+      ],
+      "section": "computer",
+      "setting": "Network security: LAN Manager authentication level",
+      "soms": [
+        "corp.example/Workstations"
+      ],
+      "winner": {
+        "gpo": "CORP Security Baseline",
+        "linked_at": "corp.example",
+        "value": "5"
+      }
+    },
+    {
+      "losers": [
+        {
+          "gpo": "Kiosk Lockdown",
+          "linked_at": "corp.example/Workstations/Kiosks",
+          "value": "2",
+          "why": "'CORP Security Baseline' is linked Enforced at corp.example, so it cannot be overridden by 'Kiosk Lockdown'"
+        }
+      ],
+      "section": "computer",
+      "setting": "Network security: LAN Manager authentication level",
+      "soms": [
+        "corp.example/Workstations/Kiosks"
+      ],
+      "winner": {
+        "gpo": "CORP Security Baseline",
+        "linked_at": "corp.example",
+        "value": "5"
+      }
+    },
+    {
+      "losers": [
+        {
+          "gpo": "Server Baseline",
+          "linked_at": "corp.example/Servers",
+          "value": "1",
+          "why": "'CORP Security Baseline' is linked Enforced at corp.example, so it cannot be overridden by 'Server Baseline'"
+        }
+      ],
+      "section": "computer",
+      "setting": "WDigest authentication (UseLogonCredential)",
+      "soms": [
+        "corp.example/Servers",
+        "corp.example/Servers/Legacy"
+      ],
+      "winner": {
+        "gpo": "CORP Security Baseline",
+        "linked_at": "corp.example",
+        "value": "0"
+      }
+    }
+  ],
+  "findings": [
+    {
+      "evidence": "LmCompatibilityLevel = 2 (baseline 5); clients may send LM or NTLMv1 responses",
+      "fix": "Set 'Network security: LAN Manager authentication level' to 'Send NTLMv2 response only. Refuse LM & NTLM' (5) after testing legacy clients.",
+      "gpo": "Kiosk Lockdown",
+      "id": "GPL010",
+      "rationale": "LM and NTLMv1 responses can be cracked or relayed far more easily than NTLMv2.",
+      "setting": "Network security: LAN Manager authentication level",
+      "severity": "high",
+      "som": "",
+      "title": "LAN Manager authentication level allows LM or NTLMv1"
+    },
+    {
+      "evidence": "LmCompatibilityLevel = 1 (baseline 5); clients may send LM or NTLMv1 responses",
+      "fix": "Set 'Network security: LAN Manager authentication level' to 'Send NTLMv2 response only. Refuse LM & NTLM' (5) after testing legacy clients.",
+      "gpo": "Legacy App Compat",
+      "id": "GPL010",
+      "rationale": "LM and NTLMv1 responses can be cracked or relayed far more easily than NTLMv2.",
+      "setting": "Network security: LAN Manager authentication level",
+      "severity": "high",
+      "som": "",
+      "title": "LAN Manager authentication level allows LM or NTLMv1"
+    },
+    {
+      "evidence": "NoLMHash = 0 (from demo/corp-example-gpos.xml)",
+      "fix": "Enable 'Do not store LAN Manager hash value on next password change' (NoLMHash=1).",
+      "gpo": "Legacy App Compat",
+      "id": "GPL011",
+      "rationale": "LM hashes are weak and crack quickly if the SAM or NTDS database is read.",
+      "setting": "Network security: Do not store LAN Manager hash value on next password change",
+      "severity": "high",
+      "som": "",
+      "title": "LM hash storage allowed"
+    },
+    {
+      "evidence": "SMB1 = 1 (from demo/corp-example-gpos.xml)",
+      "fix": "Disable SMBv1 (server SMB1=0, client mrxsmb10 Start=4) after confirming no legacy dependency.",
+      "gpo": "Legacy App Compat",
+      "id": "GPL014",
+      "rationale": "SMBv1 is deprecated and has a history of critical remote vulnerabilities.",
+      "setting": "SMBv1 server (LanmanServer SMB1)",
+      "severity": "high",
+      "som": "",
+      "title": "SMBv1 enabled"
+    },
+    {
+      "evidence": "LDAPServerIntegrity = 1 (2 = require signing)",
+      "fix": "Set 'Domain controller: LDAP server signing requirements' to 'Require signing' (2).",
+      "gpo": "Default Domain Controllers Policy",
+      "id": "GPL015",
+      "rationale": "Unsigned LDAP binds can be relayed or modified in transit.",
+      "setting": "Domain controller: LDAP server signing requirements",
+      "severity": "high",
+      "som": "",
+      "title": "LDAP server signing not required"
+    },
+    {
+      "evidence": "UseLogonCredential = 1 (from demo/corp-example-gpos.xml)",
+      "fix": "Set UseLogonCredential to 0 (or remove it) so WDigest does not cache cleartext credentials.",
+      "gpo": "Server Baseline",
+      "id": "GPL030",
+      "rationale": "With UseLogonCredential=1, cleartext passwords are kept in LSASS memory.",
+      "setting": "WDigest authentication (UseLogonCredential)",
+      "severity": "high",
+      "som": "",
+      "title": "WDigest stores logon credentials"
+    },
+    {
+      "evidence": "SeImpersonatePrivilege includes Everyone",
+      "fix": "Remove Everyone from SeImpersonatePrivilege; grant it to a dedicated admin group only.",
+      "gpo": "Legacy App Compat",
+      "id": "GPL050",
+      "rationale": "These rights let a holder read memory, bypass file ACLs or act as the OS.",
+      "setting": "SeImpersonatePrivilege",
+      "severity": "high",
+      "som": "",
+      "title": "Sensitive user right granted to a broad group"
+    },
+    {
+      "evidence": "SeDebugPrivilege includes CORP\\Domain Users",
+      "fix": "Remove CORP\\Domain Users from SeDebugPrivilege; grant it to a dedicated admin group only.",
+      "gpo": "Server Baseline",
+      "id": "GPL050",
+      "rationale": "These rights let a holder read memory, bypass file ACLs or act as the OS.",
+      "setting": "SeDebugPrivilege",
+      "severity": "high",
+      "som": "",
+      "title": "Sensitive user right granted to a broad group"
+    },
+    {
+      "evidence": "SeInteractiveLogonRight includes CORP\\Domain Users in a GPO linked to Domain Controllers",
+      "fix": "Remove CORP\\Domain Users from SeInteractiveLogonRight on domain controllers; keep it to administrators.",
+      "gpo": "Default Domain Controllers Policy",
+      "id": "GPL051",
+      "rationale": "Ordinary users should not be able to log on to domain controllers.",
+      "setting": "SeInteractiveLogonRight",
+      "severity": "high",
+      "som": "",
+      "title": "Domain controller logon right granted to a broad group"
+    },
+    {
+      "evidence": "Administrators gets CORP\\Domain Users",
+      "fix": "Remove CORP\\Domain Users from the local Administrators group; use a dedicated, tiered admin group.",
+      "gpo": "Helpdesk Local Admin",
+      "id": "GPL060",
+      "rationale": "Every member of the broad group becomes a local administrator.",
+      "setting": "Preference group: Administrators (add members)",
+      "severity": "high",
+      "som": "",
+      "title": "Broad group added to local Administrators"
+    },
+    {
+      "evidence": "Administrators gets Authenticated Users",
+      "fix": "Remove Authenticated Users from the local Administrators group; use a dedicated, tiered admin group.",
+      "gpo": "Legacy App Compat",
+      "id": "GPL060",
+      "rationale": "Every member of the broad group becomes a local administrator.",
+      "setting": "Restricted group: Administrators",
+      "severity": "high",
+      "som": "",
+      "title": "Broad group added to local Administrators"
+    },
+    {
+      "evidence": "MinimumPasswordLength = 8 (baseline 14)",
+      "fix": "Raise Minimum password length to at least 14 (or the value your benchmark sets) in the domain password policy.",
+      "gpo": "Default Domain Policy",
+      "id": "GPL001",
+      "rationale": "Short passwords fall quickly to guessing and offline cracking.",
+      "setting": "MinimumPasswordLength",
+      "severity": "medium",
+      "som": "",
+      "title": "Minimum password length below baseline"
+    },
+    {
+      "evidence": "LockoutBadCount = 0 (lockout disabled)",
+      "fix": "Set Account lockout threshold to a value between 1 and 10 with a reset window.",
+      "gpo": "Default Domain Policy",
+      "id": "GPL004",
+      "rationale": "Threshold 0 disables lockout; a very high value gives online guessing many tries.",
+      "setting": "LockoutBadCount",
+      "severity": "medium",
+      "som": "",
+      "title": "Account lockout threshold off or very high"
+    },
+    {
+      "evidence": "LmCompatibilityLevel = 3 (baseline 5); domain controllers still accept LM and NTLMv1",
+      "fix": "Set 'Network security: LAN Manager authentication level' to 'Send NTLMv2 response only. Refuse LM & NTLM' (5) after testing legacy clients.",
+      "gpo": "Workstation Baseline",
+      "id": "GPL010",
+      "rationale": "LM and NTLMv1 responses can be cracked or relayed far more easily than NTLMv2.",
+      "setting": "Network security: LAN Manager authentication level",
+      "severity": "medium",
+      "som": "",
+      "title": "LAN Manager authentication level allows LM or NTLMv1"
+    },
+    {
+      "evidence": "RequireSecuritySignature (server) = 0 (from demo/corp-example-gpos.xml)",
+      "fix": "Enable 'Microsoft network server: Digitally sign communications (always)'.",
+      "gpo": "Legacy App Compat",
+      "id": "GPL012",
+      "rationale": "Unsigned SMB sessions can be tampered with or relayed.",
+      "setting": "Microsoft network server: Digitally sign communications (always)",
+      "severity": "medium",
+      "som": "",
+      "title": "SMB server signing not required"
+    },
+    {
+      "evidence": "RestrictAnonymousSAM = 0 (from demo/sysvol/{D878E80F-1C0B-5DB5-8157-593A1B4FAF3F}/Machine/Microsoft/Windows NT/SecEdit/GptTmpl.inf)",
+      "fix": "Enable 'Do not allow anonymous enumeration of SAM accounts' (RestrictAnonymousSAM=1).",
+      "gpo": "Legacy App Compat",
+      "id": "GPL020",
+      "rationale": "Anonymous users can list account names to target.",
+      "setting": "Network access: Do not allow anonymous enumeration of SAM accounts",
+      "severity": "medium",
+      "som": "",
+      "title": "Anonymous enumeration of SAM accounts allowed"
+    },
+    {
+      "evidence": "LSAAnonymousNameLookup = 1",
+      "fix": "Disable 'Allow anonymous SID/Name translation'.",
+      "gpo": "Legacy App Compat",
+      "id": "GPL023",
+      "rationale": "Anonymous users can resolve SIDs to account names.",
+      "setting": "LSAAnonymousNameLookup",
+      "severity": "medium",
+      "som": "",
+      "title": "Anonymous SID/name translation allowed"
+    },
+    {
+      "evidence": "RunAsPPL = 0 (from demo/corp-example-gpos.xml)",
+      "fix": "Set RunAsPPL to 1 after testing LSA plug-ins and drivers for compatibility.",
+      "gpo": "Legacy App Compat",
+      "id": "GPL031",
+      "rationale": "Running LSASS as a protected process makes credential theft from memory harder.",
+      "setting": "LSA protection (RunAsPPL)",
+      "severity": "medium",
+      "som": "",
+      "title": "LSA protection (RunAsPPL) turned off"
+    },
+    {
+      "evidence": "Effective value 'Success'; baseline wants Success and Failure",
+      "fix": "Configure Account logon auditing for Success and Failure in a GPO that reaches this container.",
+      "gpo": "Default Domain Policy",
+      "id": "GPL040",
+      "rationale": "Missing audit events leave gaps in investigations.",
+      "setting": "AuditAccountLogon",
+      "severity": "medium",
+      "som": "corp.example; corp.example/Domain Controllers; corp.example/Servers; corp.example/Servers/Legacy; corp.example/Workstations",
+      "title": "Audit policy below baseline"
+    },
+    {
+      "evidence": "LockoutBadCount = 50 (baseline at most 10)",
+      "fix": "Set Account lockout threshold to a value between 1 and 10 with a reset window.",
+      "gpo": "Legacy App Compat",
+      "id": "GPL004",
+      "rationale": "Threshold 0 disables lockout; a very high value gives online guessing many tries.",
+      "setting": "LockoutBadCount",
+      "severity": "low",
+      "som": "",
+      "title": "Account lockout threshold off or very high"
+    },
+    {
+      "evidence": "No applied GPO sets this value",
+      "fix": "Configure LDAP signing and channel binding in a GPO linked to the Domain Controllers OU.",
+      "gpo": "(not configured)",
+      "id": "GPL017",
+      "rationale": "No GPO applied to the Domain Controllers OU sets this, so the OS default decides.",
+      "setting": "Domain controller: LDAP server channel binding token requirements",
+      "severity": "low",
+      "som": "corp.example/Domain Controllers",
+      "title": "LDAP signing or channel binding not configured for domain controllers"
+    },
+    {
+      "evidence": "RestrictAnonymous = 0 (from demo/corp-example-gpos.xml)",
+      "fix": "Enable 'Do not allow anonymous enumeration of SAM accounts and shares' (RestrictAnonymous=1).",
+      "gpo": "Legacy App Compat",
+      "id": "GPL021",
+      "rationale": "Anonymous users can list accounts and shares.",
+      "setting": "Network access: Do not allow anonymous enumeration of SAM accounts and shares",
+      "severity": "low",
+      "som": "",
+      "title": "Anonymous enumeration of SAM accounts and shares allowed"
+    },
+    {
+      "evidence": "No GPO in scope sets AuditAccountLogon; baseline wants Success and Failure",
+      "fix": "Configure Account logon auditing for Success and Failure in a GPO that reaches this container.",
+      "gpo": "(not configured)",
+      "id": "GPL040",
+      "rationale": "Missing audit events leave gaps in investigations.",
+      "setting": "Account logon",
+      "severity": "low",
+      "som": "corp.example/Workstations/Kiosks",
+      "title": "Audit policy below baseline"
+    },
+    {
+      "evidence": "No GPO in scope sets AuditLogonEvents; baseline wants Success and Failure",
+      "fix": "Configure Logon auditing for Success and Failure in a GPO that reaches this container.",
+      "gpo": "(not configured)",
+      "id": "GPL040",
+      "rationale": "Missing audit events leave gaps in investigations.",
+      "setting": "Logon",
+      "severity": "low",
+      "som": "corp.example/Workstations/Kiosks",
+      "title": "Audit policy below baseline"
+    },
+    {
+      "evidence": "No GPO in scope sets AuditPolicyChange; baseline wants Success",
+      "fix": "Configure Policy change auditing for Success in a GPO that reaches this container.",
+      "gpo": "(not configured)",
+      "id": "GPL040",
+      "rationale": "Missing audit events leave gaps in investigations.",
+      "setting": "Policy change",
+      "severity": "low",
+      "som": "corp.example/Workstations/Kiosks",
+      "title": "Audit policy below baseline"
+    },
+    {
+      "evidence": "No GPO in scope sets AuditPrivilegeUse; baseline wants Success and Failure",
+      "fix": "Configure Privilege use auditing for Success and Failure in a GPO that reaches this container.",
+      "gpo": "(not configured)",
+      "id": "GPL040",
+      "rationale": "Missing audit events leave gaps in investigations.",
+      "setting": "Privilege use",
+      "severity": "low",
+      "som": "corp.example; corp.example/Servers; corp.example/Servers/Legacy; corp.example/Workstations; corp.example/Workstations/Kiosks",
+      "title": "Audit policy below baseline"
+    },
+    {
+      "evidence": "Process creation is audited but ProcessCreationIncludeCmdLine_Enabled is not set",
+      "fix": "Enable 'Include command line in process creation events' (ProcessCreationIncludeCmdLine_Enabled=1).",
+      "gpo": "(not configured)",
+      "id": "GPL041",
+      "rationale": "Without the command line, process creation events say little about what ran.",
+      "setting": "Include command line in process creation events",
+      "severity": "low",
+      "som": "corp.example; corp.example/Domain Controllers; corp.example/Servers; corp.example/Servers/Legacy; corp.example/Workstations; corp.example/Workstations/Kiosks",
+      "title": "Process creation events lack the command line"
+    },
+    {
+      "evidence": "6 principals added (limit 3): CORP\\Desktop Support (via Helpdesk Local Admin); CORP\\Domain Admins (via Workstation Baseline); CORP\\Domain Users (via Helpdesk Local Admin); CORP\\Field Techs (via Helpdesk Local Admin); CORP\\Helpdesk (via Helpdesk Local Admin); CORP\\Workstation Admins (via Workstation Baseline)",
+      "fix": "Consolidate local admin rights into one managed group per tier (or a LAPS-managed account).",
+      "gpo": "(effective)",
+      "id": "GPL061",
+      "rationale": "Each extra local admin group widens lateral movement paths.",
+      "setting": "Local Administrators",
+      "severity": "low",
+      "som": "corp.example/Workstations",
+      "title": "Local Administrators membership sprawl"
+    },
+    {
+      "evidence": "No LinksTo entries in the report",
+      "fix": "Link the GPO where it is needed, or back it up and delete it.",
+      "gpo": "Old Printer Mapping",
+      "id": "GPL070",
+      "rationale": "Unlinked GPOs do nothing and confuse reviews.",
+      "setting": "(links)",
+      "severity": "low",
+      "som": "",
+      "title": "GPO is not linked anywhere"
+    },
+    {
+      "evidence": "No computer or user settings",
+      "fix": "Delete the GPO or add the intended settings.",
+      "gpo": "Empty Test GPO",
+      "id": "GPL072",
+      "rationale": "Empty GPOs still cost processing time and add noise.",
+      "setting": "(settings)",
+      "severity": "low",
+      "som": "",
+      "title": "GPO has no settings"
+    },
+    {
+      "evidence": "Computer and user configuration are both disabled",
+      "fix": "Delete the GPO or re-enable the section that holds its settings.",
+      "gpo": "Retired Pilot",
+      "id": "GPL073",
+      "rationale": "A GPO with computer and user settings disabled does nothing.",
+      "setting": "(status)",
+      "severity": "low",
+      "som": "",
+      "title": "Both GPO sections are disabled"
+    },
+    {
+      "evidence": "'CORP Security Baseline' wins with 14; 'Default Domain Policy' sets 8 at corp.example ('CORP Security Baseline' is linked Enforced at corp.example, so it cannot be overridden by 'Default Domain Policy')",
+      "fix": "Pick one owner for this setting and remove it from the other GPO(s).",
+      "gpo": "CORP Security Baseline",
+      "id": "GPL075",
+      "rationale": "Two GPOs that reach the same OU disagree; only one value wins.",
+      "setting": "MinimumPasswordLength",
+      "severity": "low",
+      "som": "corp.example, corp.example/Domain Controllers, corp.example/Servers, corp.example/Servers/Legacy, corp.example/Workstations",
+      "title": "Conflicting values for the same setting"
+    },
+    {
+      "evidence": "'CORP Security Baseline' wins with Success; 'Server Baseline' sets No auditing at corp.example/Servers ('CORP Security Baseline' is linked Enforced at corp.example, so it cannot be overridden by 'Server Baseline')",
+      "fix": "Pick one owner for this setting and remove it from the other GPO(s).",
+      "gpo": "CORP Security Baseline",
+      "id": "GPL075",
+      "rationale": "Two GPOs that reach the same OU disagree; only one value wins.",
+      "setting": "Audit Process Creation",
+      "severity": "low",
+      "som": "corp.example/Servers, corp.example/Servers/Legacy",
+      "title": "Conflicting values for the same setting"
+    },
+    {
+      "evidence": "'CORP Security Baseline' wins with 0; 'Server Baseline' sets 1 at corp.example/Servers ('CORP Security Baseline' is linked Enforced at corp.example, so it cannot be overridden by 'Server Baseline')",
+      "fix": "Pick one owner for this setting and remove it from the other GPO(s).",
+      "gpo": "CORP Security Baseline",
+      "id": "GPL075",
+      "rationale": "Two GPOs that reach the same OU disagree; only one value wins.",
+      "setting": "WDigest authentication (UseLogonCredential)",
+      "severity": "low",
+      "som": "corp.example/Servers, corp.example/Servers/Legacy",
+      "title": "Conflicting values for the same setting"
+    },
+    {
+      "evidence": "'CORP Security Baseline' wins with 1; 'Legacy App Compat' sets 0 at corp.example/Servers/Legacy ('CORP Security Baseline' is linked Enforced at corp.example, so it cannot be overridden by 'Legacy App Compat')",
+      "fix": "Pick one owner for this setting and remove it from the other GPO(s).",
+      "gpo": "CORP Security Baseline",
+      "id": "GPL075",
+      "rationale": "Two GPOs that reach the same OU disagree; only one value wins.",
+      "setting": "LSA protection (RunAsPPL)",
+      "severity": "low",
+      "som": "corp.example/Servers/Legacy",
+      "title": "Conflicting values for the same setting"
+    },
+    {
+      "evidence": "'CORP Security Baseline' wins with 1; 'Legacy App Compat' sets 0 at corp.example/Servers/Legacy ('CORP Security Baseline' is linked Enforced at corp.example, so it cannot be overridden by 'Legacy App Compat')",
+      "fix": "Pick one owner for this setting and remove it from the other GPO(s).",
+      "gpo": "CORP Security Baseline",
+      "id": "GPL075",
+      "rationale": "Two GPOs that reach the same OU disagree; only one value wins.",
+      "setting": "Microsoft network server: Digitally sign communications (always)",
+      "severity": "low",
+      "som": "corp.example/Servers/Legacy",
+      "title": "Conflicting values for the same setting"
+    },
+    {
+      "evidence": "'CORP Security Baseline' wins with 1; 'Legacy App Compat' sets 0 at corp.example/Servers/Legacy ('CORP Security Baseline' is linked Enforced at corp.example, so it cannot be overridden by 'Legacy App Compat')",
+      "fix": "Pick one owner for this setting and remove it from the other GPO(s).",
+      "gpo": "CORP Security Baseline",
+      "id": "GPL075",
+      "rationale": "Two GPOs that reach the same OU disagree; only one value wins.",
+      "setting": "Network access: Do not allow anonymous enumeration of SAM accounts",
+      "severity": "low",
+      "som": "corp.example/Servers/Legacy",
+      "title": "Conflicting values for the same setting"
+    },
+    {
+      "evidence": "'CORP Security Baseline' wins with 1; 'Legacy App Compat' sets 0 at corp.example/Servers/Legacy ('CORP Security Baseline' is linked Enforced at corp.example, so it cannot be overridden by 'Legacy App Compat')",
+      "fix": "Pick one owner for this setting and remove it from the other GPO(s).",
+      "gpo": "CORP Security Baseline",
+      "id": "GPL075",
+      "rationale": "Two GPOs that reach the same OU disagree; only one value wins.",
+      "setting": "Network security: Do not store LAN Manager hash value on next password change",
+      "severity": "low",
+      "som": "corp.example/Servers/Legacy",
+      "title": "Conflicting values for the same setting"
+    },
+    {
+      "evidence": "'CORP Security Baseline' wins with 5; 'Legacy App Compat' sets 1 at corp.example/Servers/Legacy ('CORP Security Baseline' is linked Enforced at corp.example, so it cannot be overridden by 'Legacy App Compat')",
+      "fix": "Pick one owner for this setting and remove it from the other GPO(s).",
+      "gpo": "CORP Security Baseline",
+      "id": "GPL075",
+      "rationale": "Two GPOs that reach the same OU disagree; only one value wins.",
+      "setting": "Network security: LAN Manager authentication level",
+      "severity": "low",
+      "som": "corp.example/Servers/Legacy",
+      "title": "Conflicting values for the same setting"
+    },
+    {
+      "evidence": "'CORP Security Baseline' wins with 5; 'Workstation Baseline' sets 3 at corp.example/Workstations ('CORP Security Baseline' is linked Enforced at corp.example, so it cannot be overridden by 'Workstation Baseline')",
+      "fix": "Pick one owner for this setting and remove it from the other GPO(s).",
+      "gpo": "CORP Security Baseline",
+      "id": "GPL075",
+      "rationale": "Two GPOs that reach the same OU disagree; only one value wins.",
+      "setting": "Network security: LAN Manager authentication level",
+      "severity": "low",
+      "som": "corp.example/Workstations",
+      "title": "Conflicting values for the same setting"
+    },
+    {
+      "evidence": "'CORP Security Baseline' wins with 5; 'Kiosk Lockdown' sets 2 at corp.example/Workstations/Kiosks ('CORP Security Baseline' is linked Enforced at corp.example, so it cannot be overridden by 'Kiosk Lockdown')",
+      "fix": "Pick one owner for this setting and remove it from the other GPO(s).",
+      "gpo": "CORP Security Baseline",
+      "id": "GPL075",
+      "rationale": "Two GPOs that reach the same OU disagree; only one value wins.",
+      "setting": "Network security: LAN Manager authentication level",
+      "severity": "low",
+      "som": "corp.example/Workstations/Kiosks",
+      "title": "Conflicting values for the same setting"
+    },
+    {
+      "evidence": "'Default Domain Controllers Policy' wins with 1; 'DC Hardening' sets 2 at corp.example/Domain Controllers (both are linked at corp.example/Domain Controllers; link order 1 beats link order 2)",
+      "fix": "Pick one owner for this setting and remove it from the other GPO(s).",
+      "gpo": "Default Domain Controllers Policy",
+      "id": "GPL075",
+      "rationale": "Two GPOs that reach the same OU disagree; only one value wins.",
+      "setting": "Domain controller: LDAP server signing requirements",
+      "severity": "low",
+      "som": "corp.example/Domain Controllers",
+      "title": "Conflicting values for the same setting"
+    },
+    {
+      "evidence": "'Legacy App Compat' wins with 50; 'Default Domain Policy' sets 0 at corp.example ('Legacy App Compat' is linked closer to the target (corp.example/Servers/Legacy) and is applied after 'Default Domain Policy' at corp.example)",
+      "fix": "Pick one owner for this setting and remove it from the other GPO(s).",
+      "gpo": "Legacy App Compat",
+      "id": "GPL075",
+      "rationale": "Two GPOs that reach the same OU disagree; only one value wins.",
+      "setting": "LockoutBadCount",
+      "severity": "low",
+      "som": "corp.example/Servers/Legacy",
+      "title": "Conflicting values for the same setting"
+    },
+    {
+      "evidence": "MaximumPasswordAge = 0 (never expires); no compensating control is recorded in the GPO",
+      "fix": "Document the compensating control (MFA, banned passwords, passphrases) or set a maximum age.",
+      "gpo": "Default Domain Policy",
+      "id": "GPL003",
+      "rationale": "Fine with compensating controls (MFA, banned-password list, long passphrases); note which one applies.",
+      "setting": "MaximumPasswordAge",
+      "severity": "info",
+      "som": "",
+      "title": "Passwords never expire"
+    },
+    {
+      "evidence": "Link to corp.example/Workstations is disabled",
+      "fix": "Re-enable the link if it is still needed, otherwise remove it.",
+      "gpo": "Empty Test GPO",
+      "id": "GPL071",
+      "rationale": "Disabled links are often forgotten leftovers.",
+      "setting": "(link)",
+      "severity": "info",
+      "som": "corp.example/Workstations",
+      "title": "GPO link is disabled"
+    },
+    {
+      "evidence": "1 user setting(s) in a disabled section",
+      "fix": "Re-enable the section or move the settings to an active GPO.",
+      "gpo": "Kiosk Lockdown",
+      "id": "GPL074",
+      "rationale": "Settings in a disabled section never apply.",
+      "setting": "(user section)",
+      "severity": "info",
+      "som": "",
+      "title": "Settings in a disabled section are ignored"
+    }
+  ],
+  "gpos": [
+    {
+      "computer_enabled": true,
+      "domain": "corp.example",
+      "guid": "{7BEC6B13-8C0B-523B-90D6-0B59FA14FD9C}",
+      "in_report": true,
+      "links": [
+        {
+          "enabled": true,
+          "enforced": true,
+          "link_order": 1,
+          "som": "corp.example"
+        }
+      ],
+      "name": "CORP Security Baseline",
+      "security_filtering": [
+        "NT AUTHORITY\\Authenticated Users"
+      ],
+      "setting_count": 10,
+      "settings": [
+        {
+          "category": "account",
+          "name": "MinimumPasswordLength",
+          "section": "computer",
+          "source": "demo/corp-example-gpos.xml",
+          "value": "14"
+        },
+        {
+          "category": "auditsub",
+          "name": "Audit Process Creation",
+          "section": "computer",
+          "source": "demo/corp-example-gpos.xml",
+          "value": "Success"
+        },
+        {
+          "category": "secopt",
+          "name": "Network access: Let Everyone permissions apply to anonymous users",
+          "section": "computer",
+          "source": "demo/corp-example-gpos.xml",
+          "value": "0"
+        },
+        {
+          "category": "secopt",
+          "name": "Network security: LAN Manager authentication level",
+          "section": "computer",
+          "source": "demo/corp-example-gpos.xml",
+          "value": "5"
+        },
+        {
+          "category": "secopt",
+          "name": "Network security: Do not store LAN Manager hash value on next password change",
+          "section": "computer",
+          "source": "demo/corp-example-gpos.xml",
+          "value": "1"
+        },
+        {
+          "category": "secopt",
+          "name": "Network access: Do not allow anonymous enumeration of SAM accounts",
+          "section": "computer",
+          "source": "demo/corp-example-gpos.xml",
+          "value": "1"
+        },
+        {
+          "category": "registry",
+          "name": "LSA protection (RunAsPPL)",
+          "section": "computer",
+          "source": "demo/corp-example-gpos.xml",
+          "value": "1"
+        },
+        {
+          "category": "registry",
+          "name": "WDigest authentication (UseLogonCredential)",
+          "section": "computer",
+          "source": "demo/corp-example-gpos.xml",
+          "value": "0"
+        },
+        {
+          "category": "secopt",
+          "name": "Microsoft network server: Digitally sign communications (always)",
+          "section": "computer",
+          "source": "demo/corp-example-gpos.xml",
+          "value": "1"
+        },
+        {
+          "category": "secopt",
+          "name": "Microsoft network client: Digitally sign communications (always)",
+          "section": "computer",
+          "source": "demo/corp-example-gpos.xml",
+          "value": "1"
+        }
+      ],
+      "sources": [
+        "demo/corp-example-gpos.xml"
+      ],
+      "user_enabled": true,
+      "wmi_filter": ""
+    },
+    {
+      "computer_enabled": true,
+      "domain": "corp.example",
+      "guid": "{0F46AA35-42C5-5612-B37B-E784BE61B0C9}",
+      "in_report": true,
+      "links": [
+        {
+          "enabled": true,
+          "enforced": false,
+          "link_order": 2,
+          "som": "corp.example/Domain Controllers"
+        }
+      ],
+      "name": "DC Hardening",
+      "security_filtering": [
+        "NT AUTHORITY\\Authenticated Users"
+      ],
+      "setting_count": 2,
+      "settings": [
+        {
+          "category": "audit",
+          "name": "AuditPrivilegeUse",
+          "section": "computer",
+          "source": "demo/corp-example-gpos.xml",
+          "value": "Success and Failure"
+        },
+        {
+          "category": "secopt",
+          "name": "Domain controller: LDAP server signing requirements",
+          "section": "computer",
+          "source": "demo/corp-example-gpos.xml",
+          "value": "2"
+        }
+      ],
+      "sources": [
+        "demo/corp-example-gpos.xml"
+      ],
+      "user_enabled": true,
+      "wmi_filter": ""
+    },
+    {
+      "computer_enabled": true,
+      "domain": "corp.example",
+      "guid": "{BD8076E7-6196-5D1C-82FB-9DBD2F61E165}",
+      "in_report": true,
+      "links": [
+        {
+          "enabled": true,
+          "enforced": false,
+          "link_order": 1,
+          "som": "corp.example/Domain Controllers"
+        }
+      ],
+      "name": "Default Domain Controllers Policy",
+      "security_filtering": [
+        "NT AUTHORITY\\Authenticated Users"
+      ],
+      "setting_count": 3,
+      "settings": [
+        {
+          "category": "secopt",
+          "name": "Domain controller: LDAP server signing requirements",
+          "section": "computer",
+          "source": "demo/corp-example-gpos.xml",
+          "value": "1"
+        },
+        {
+          "category": "right",
+          "name": "SeBackupPrivilege",
+          "section": "computer",
+          "source": "demo/corp-example-gpos.xml",
+          "value": "BUILTIN\\Administrators, BUILTIN\\Backup Operators"
+        },
+        {
+          "category": "right",
+          "name": "SeInteractiveLogonRight",
+          "section": "computer",
+          "source": "demo/corp-example-gpos.xml",
+          "value": "BUILTIN\\Administrators, BUILTIN\\Backup Operators, CORP\\Domain Users"
+        }
+      ],
+      "sources": [
+        "demo/corp-example-gpos.xml"
+      ],
+      "user_enabled": true,
+      "wmi_filter": ""
+    },
+    {
+      "computer_enabled": true,
+      "domain": "corp.example",
+      "guid": "{A0967067-4BA5-5004-8343-99B108847B76}",
+      "in_report": true,
+      "links": [
+        {
+          "enabled": true,
+          "enforced": false,
+          "link_order": 2,
+          "som": "corp.example"
+        }
+      ],
+      "name": "Default Domain Policy",
+      "security_filtering": [
+        "NT AUTHORITY\\Authenticated Users"
+      ],
+      "setting_count": 8,
+      "settings": [
+        {
+          "category": "account",
+          "name": "ClearTextPassword",
+          "section": "computer",
+          "source": "demo/corp-example-gpos.xml",
+          "value": "0"
+        },
+        {
+          "category": "account",
+          "name": "LockoutBadCount",
+          "section": "computer",
+          "source": "demo/corp-example-gpos.xml",
+          "value": "0"
+        },
+        {
+          "category": "account",
+          "name": "MaximumPasswordAge",
+          "section": "computer",
+          "source": "demo/corp-example-gpos.xml",
+          "value": "0"
+        },
+        {
+          "category": "account",
+          "name": "MinimumPasswordLength",
+          "section": "computer",
+          "source": "demo/corp-example-gpos.xml",
+          "value": "8"
+        },
+        {
+          "category": "account",
+          "name": "PasswordComplexity",
+          "section": "computer",
+          "source": "demo/corp-example-gpos.xml",
+          "value": "1"
+        },
+        {
+          "category": "audit",
+          "name": "AuditAccountLogon",
+          "section": "computer",
+          "source": "demo/corp-example-gpos.xml",
+          "value": "Success"
+        },
+        {
+          "category": "audit",
+          "name": "AuditLogonEvents",
+          "section": "computer",
+          "source": "demo/corp-example-gpos.xml",
+          "value": "Success and Failure"
+        },
+        {
+          "category": "audit",
+          "name": "AuditPolicyChange",
+          "section": "computer",
+          "source": "demo/corp-example-gpos.xml",
+          "value": "Success"
+        }
+      ],
+      "sources": [
+        "demo/corp-example-gpos.xml"
+      ],
+      "user_enabled": true,
+      "wmi_filter": ""
+    },
+    {
+      "computer_enabled": true,
+      "domain": "corp.example",
+      "guid": "{C893B1D1-9F9A-5368-A83E-30CF8879D72B}",
+      "in_report": true,
+      "links": [
+        {
+          "enabled": false,
+          "enforced": false,
+          "link_order": 3,
+          "som": "corp.example/Workstations"
+        }
+      ],
+      "name": "Empty Test GPO",
+      "security_filtering": [
+        "NT AUTHORITY\\Authenticated Users"
+      ],
+      "setting_count": 0,
+      "settings": [],
+      "sources": [
+        "demo/corp-example-gpos.xml"
+      ],
+      "user_enabled": true,
+      "wmi_filter": ""
+    },
+    {
+      "computer_enabled": true,
+      "domain": "corp.example",
+      "guid": "{1C163FAE-8C93-5302-B74E-4525DBA3203F}",
+      "in_report": true,
+      "links": [
+        {
+          "enabled": true,
+          "enforced": false,
+          "link_order": 1,
+          "som": "corp.example/Workstations"
+        }
+      ],
+      "name": "Helpdesk Local Admin",
+      "security_filtering": [
+        "CORP\\Helpdesk Managed PCs"
+      ],
+      "setting_count": 1,
+      "settings": [
+        {
+          "category": "group",
+          "name": "Preference group: Administrators (add members)",
+          "section": "computer",
+          "source": "demo/corp-example-gpos.xml",
+          "value": "CORP\\Desktop Support, CORP\\Domain Users, CORP\\Field Techs, CORP\\Helpdesk"
+        }
+      ],
+      "sources": [
+        "demo/corp-example-gpos.xml"
+      ],
+      "user_enabled": true,
+      "wmi_filter": ""
+    },
+    {
+      "computer_enabled": true,
+      "domain": "corp.example",
+      "guid": "{22CDCA5B-A219-51A7-A0C4-0A6F840D45A2}",
+      "in_report": true,
+      "links": [
+        {
+          "enabled": true,
+          "enforced": false,
+          "link_order": null,
+          "som": "corp.example/Workstations/Kiosks"
+        }
+      ],
+      "name": "Kiosk Lockdown",
+      "security_filtering": [
+        "NT AUTHORITY\\Authenticated Users"
+      ],
+      "setting_count": 2,
+      "settings": [
+        {
+          "category": "secopt",
+          "name": "Network security: LAN Manager authentication level",
+          "section": "computer",
+          "source": "demo/corp-example-gpos.xml",
+          "value": "2"
+        },
+        {
+          "category": "policy",
+          "name": "Control Panel/Prohibit access to Control Panel and PC settings",
+          "section": "user",
+          "source": "demo/corp-example-gpos.xml",
+          "value": "Enabled"
+        }
+      ],
+      "sources": [
+        "demo/corp-example-gpos.xml"
+      ],
+      "user_enabled": false,
+      "wmi_filter": "Kiosk hardware models"
+    },
+    {
+      "computer_enabled": true,
+      "domain": "corp.example",
+      "guid": "{D878E80F-1C0B-5DB5-8157-593A1B4FAF3F}",
+      "in_report": true,
+      "links": [
+        {
+          "enabled": true,
+          "enforced": false,
+          "link_order": null,
+          "som": "corp.example/Servers/Legacy"
+        }
+      ],
+      "name": "Legacy App Compat",
+      "security_filtering": [
+        "NT AUTHORITY\\Authenticated Users"
+      ],
+      "setting_count": 11,
+      "settings": [
+        {
+          "category": "account",
+          "name": "LockoutBadCount",
+          "section": "computer",
+          "source": "demo/sysvol/{D878E80F-1C0B-5DB5-8157-593A1B4FAF3F}/Machine/Microsoft/Windows NT/SecEdit/GptTmpl.inf",
+          "value": "50"
+        },
+        {
+          "category": "secopt",
+          "name": "Network security: LAN Manager authentication level",
+          "section": "computer",
+          "source": "demo/corp-example-gpos.xml",
+          "value": "1"
+        },
+        {
+          "category": "secopt",
+          "name": "Network security: Do not store LAN Manager hash value on next password change",
+          "section": "computer",
+          "source": "demo/corp-example-gpos.xml",
+          "value": "0"
+        },
+        {
+          "category": "secopt",
+          "name": "Network access: Do not allow anonymous enumeration of SAM accounts and shares",
+          "section": "computer",
+          "source": "demo/corp-example-gpos.xml",
+          "value": "0"
+        },
+        {
+          "category": "secopt",
+          "name": "Network access: Do not allow anonymous enumeration of SAM accounts",
+          "section": "computer",
+          "source": "demo/sysvol/{D878E80F-1C0B-5DB5-8157-593A1B4FAF3F}/Machine/Microsoft/Windows NT/SecEdit/GptTmpl.inf",
+          "value": "0"
+        },
+        {
+          "category": "registry",
+          "name": "LSA protection (RunAsPPL)",
+          "section": "computer",
+          "source": "demo/corp-example-gpos.xml",
+          "value": "0"
+        },
+        {
+          "category": "secopt",
+          "name": "Microsoft network server: Digitally sign communications (always)",
+          "section": "computer",
+          "source": "demo/corp-example-gpos.xml",
+          "value": "0"
+        },
+        {
+          "category": "secopt",
+          "name": "SMBv1 server (LanmanServer SMB1)",
+          "section": "computer",
+          "source": "demo/corp-example-gpos.xml",
+          "value": "1"
+        },
+        {
+          "category": "group",
+          "name": "Restricted group: Administrators",
+          "section": "computer",
+          "source": "demo/sysvol/{D878E80F-1C0B-5DB5-8157-593A1B4FAF3F}/Machine/Microsoft/Windows NT/SecEdit/GptTmpl.inf",
+          "value": "Authenticated Users, Domain Admins"
+        },
+        {
+          "category": "right",
+          "name": "SeImpersonatePrivilege",
+          "section": "computer",
+          "source": "demo/sysvol/{D878E80F-1C0B-5DB5-8157-593A1B4FAF3F}/Machine/Microsoft/Windows NT/SecEdit/GptTmpl.inf",
+          "value": "Everyone, Local Service, Network Service, Service"
+        },
+        {
+          "category": "sysaccess",
+          "name": "LSAAnonymousNameLookup",
+          "section": "computer",
+          "source": "demo/corp-example-gpos.xml",
+          "value": "1"
+        }
+      ],
+      "sources": [
+        "demo/corp-example-gpos.xml",
+        "demo/sysvol/{D878E80F-1C0B-5DB5-8157-593A1B4FAF3F}/Machine/Microsoft/Windows NT/SecEdit/GptTmpl.inf"
+      ],
+      "user_enabled": true,
+      "wmi_filter": ""
+    },
+    {
+      "computer_enabled": true,
+      "domain": "corp.example",
+      "guid": "{317AE63E-53A0-518C-9BC1-1A325E844054}",
+      "in_report": true,
+      "links": [],
+      "name": "Old Printer Mapping",
+      "security_filtering": [
+        "NT AUTHORITY\\Authenticated Users"
+      ],
+      "setting_count": 1,
+      "settings": [
+        {
+          "category": "policy",
+          "name": "Printers/Point and Print Restrictions",
+          "section": "user",
+          "source": "demo/corp-example-gpos.xml",
+          "value": "Disabled"
+        }
+      ],
+      "sources": [
+        "demo/corp-example-gpos.xml"
+      ],
+      "user_enabled": true,
+      "wmi_filter": ""
+    },
+    {
+      "computer_enabled": false,
+      "domain": "corp.example",
+      "guid": "{8CABE943-355D-55EB-B272-DBA516D6FB1F}",
+      "in_report": true,
+      "links": [
+        {
+          "enabled": true,
+          "enforced": false,
+          "link_order": null,
+          "som": "corp.example/Servers"
+        }
+      ],
+      "name": "Retired Pilot",
+      "security_filtering": [
+        "NT AUTHORITY\\Authenticated Users"
+      ],
+      "setting_count": 1,
+      "settings": [
+        {
+          "category": "policy",
+          "name": "System/Logon/Always wait for the network at computer startup and logon",
+          "section": "computer",
+          "source": "demo/corp-example-gpos.xml",
+          "value": "Enabled"
+        }
+      ],
+      "sources": [
+        "demo/corp-example-gpos.xml"
+      ],
+      "user_enabled": false,
+      "wmi_filter": ""
+    },
+    {
+      "computer_enabled": true,
+      "domain": "corp.example",
+      "guid": "{BD64624B-5230-588A-AC50-6CC514DA89C5}",
+      "in_report": true,
+      "links": [
+        {
+          "enabled": true,
+          "enforced": false,
+          "link_order": null,
+          "som": "corp.example/Servers"
+        }
+      ],
+      "name": "Server Baseline",
+      "security_filtering": [
+        "NT AUTHORITY\\Authenticated Users"
+      ],
+      "setting_count": 10,
+      "settings": [
+        {
+          "category": "auditsub",
+          "name": "Audit Process Creation",
+          "section": "computer",
+          "source": "demo/corp-example-gpos.xml",
+          "value": "No auditing"
+        },
+        {
+          "category": "registry",
+          "name": "HKLM\\Software\\Policies\\CorpExample\\AppGateway\\AllowedHosts",
+          "section": "computer",
+          "source": "demo/sysvol/{BD64624B-5230-588A-AC50-6CC514DA89C5}/Machine/Registry.pol",
+          "value": "app01.corp.example, app02.corp.example"
+        },
+        {
+          "category": "registry",
+          "name": "HKLM\\Software\\Policies\\CorpExample\\AppGateway\\BannerText",
+          "section": "computer",
+          "source": "demo/sysvol/{BD64624B-5230-588A-AC50-6CC514DA89C5}/Machine/Registry.pol",
+          "value": "Authorized use only"
+        },
+        {
+          "category": "registry",
+          "name": "HKLM\\Software\\Policies\\CorpExample\\AppGateway\\QuotaBytes",
+          "section": "computer",
+          "source": "demo/sysvol/{BD64624B-5230-588A-AC50-6CC514DA89C5}/Machine/Registry.pol",
+          "value": "10737418240"
+        },
+        {
+          "category": "registry",
+          "name": "HKLM\\Software\\Policies\\Microsoft\\Windows NT\\DNSClient\\EnableMulticast",
+          "section": "computer",
+          "source": "demo/sysvol/{BD64624B-5230-588A-AC50-6CC514DA89C5}/Machine/Registry.pol",
+          "value": "0"
+        },
+        {
+          "category": "registry",
+          "name": "HKLM\\Software\\Policies\\Microsoft\\Windows\\EventLog\\Security\\MaxSize",
+          "section": "computer",
+          "source": "demo/sysvol/{BD64624B-5230-588A-AC50-6CC514DA89C5}/Machine/Registry.pol",
+          "value": "196608"
+        },
+        {
+          "category": "registry",
+          "name": "HKLM\\Software\\Policies\\Microsoft\\Windows\\Explorer\\NoAutoplayfornonVolume",
+          "section": "computer",
+          "source": "demo/sysvol/{BD64624B-5230-588A-AC50-6CC514DA89C5}/Machine/Registry.pol",
+          "value": "(deleted)"
+        },
+        {
+          "category": "registry",
+          "name": "WDigest authentication (UseLogonCredential)",
+          "section": "computer",
+          "source": "demo/corp-example-gpos.xml",
+          "value": "1"
+        },
+        {
+          "category": "right",
+          "name": "SeBackupPrivilege",
+          "section": "computer",
+          "source": "demo/corp-example-gpos.xml",
+          "value": "BUILTIN\\Backup Operators"
+        },
+        {
+          "category": "right",
+          "name": "SeDebugPrivilege",
+          "section": "computer",
+          "source": "demo/corp-example-gpos.xml",
+          "value": "BUILTIN\\Administrators, CORP\\Domain Users"
+        }
+      ],
+      "sources": [
+        "demo/corp-example-gpos.xml",
+        "demo/sysvol/{BD64624B-5230-588A-AC50-6CC514DA89C5}/Machine/Registry.pol"
+      ],
+      "user_enabled": true,
+      "wmi_filter": ""
+    },
+    {
+      "computer_enabled": true,
+      "domain": "corp.example",
+      "guid": "{0EC207AA-EC24-5591-B04E-6661E98B90AC}",
+      "in_report": true,
+      "links": [
+        {
+          "enabled": true,
+          "enforced": false,
+          "link_order": 2,
+          "som": "corp.example/Workstations"
+        }
+      ],
+      "name": "Workstation Baseline",
+      "security_filtering": [
+        "NT AUTHORITY\\Authenticated Users"
+      ],
+      "setting_count": 4,
+      "settings": [
+        {
+          "category": "policy",
+          "name": "Windows Components/BitLocker Drive Encryption/Require additional authentication at startup",
+          "section": "computer",
+          "source": "demo/corp-example-gpos.xml",
+          "value": "Enabled"
+        },
+        {
+          "category": "secopt",
+          "name": "Network security: LAN Manager authentication level",
+          "section": "computer",
+          "source": "demo/corp-example-gpos.xml",
+          "value": "3"
+        },
+        {
+          "category": "secopt",
+          "name": "SMBv1 server (LanmanServer SMB1)",
+          "section": "computer",
+          "source": "demo/corp-example-gpos.xml",
+          "value": "0"
+        },
+        {
+          "category": "group",
+          "name": "Restricted group: BUILTIN\\Administrators",
+          "section": "computer",
+          "source": "demo/corp-example-gpos.xml",
+          "value": "CORP\\Domain Admins, CORP\\Workstation Admins"
+        }
+      ],
+      "sources": [
+        "demo/corp-example-gpos.xml"
+      ],
+      "user_enabled": true,
+      "wmi_filter": ""
+    }
+  ],
+  "inputs": [
+    "demo/corp-example-gpos.xml",
+    "demo/soms.toml",
+    "demo/sysvol/{BD64624B-5230-588A-AC50-6CC514DA89C5}/Machine/Registry.pol",
+    "demo/sysvol/{D878E80F-1C0B-5DB5-8157-593A1B4FAF3F}/Machine/Microsoft/Windows NT/SecEdit/GptTmpl.inf"
+  ],
+  "soms": [
+    {
+      "block_inheritance": false,
+      "local_admins": [],
+      "precedence": [
+        {
+          "enforced": true,
+          "gpo": "CORP Security Baseline",
+          "link_order": 1,
+          "linked_at": "corp.example",
+          "rank": 1
+        },
+        {
+          "enforced": false,
+          "gpo": "Default Domain Policy",
+          "link_order": 2,
+          "linked_at": "corp.example",
+          "rank": 2
+        }
+      ],
+      "settings": [
+        {
+          "category": "auditsub",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "Audit Process Creation",
+          "section": "computer",
+          "value": "Success",
+          "winner": "CORP Security Baseline"
+        },
+        {
+          "category": "audit",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "AuditAccountLogon",
+          "section": "computer",
+          "value": "Success",
+          "winner": "Default Domain Policy"
+        },
+        {
+          "category": "audit",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "AuditLogonEvents",
+          "section": "computer",
+          "value": "Success and Failure",
+          "winner": "Default Domain Policy"
+        },
+        {
+          "category": "audit",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "AuditPolicyChange",
+          "section": "computer",
+          "value": "Success",
+          "winner": "Default Domain Policy"
+        },
+        {
+          "category": "account",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "ClearTextPassword",
+          "section": "computer",
+          "value": "0",
+          "winner": "Default Domain Policy"
+        },
+        {
+          "category": "account",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "LockoutBadCount",
+          "section": "computer",
+          "value": "0",
+          "winner": "Default Domain Policy"
+        },
+        {
+          "category": "registry",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "LSA protection (RunAsPPL)",
+          "section": "computer",
+          "value": "1",
+          "winner": "CORP Security Baseline"
+        },
+        {
+          "category": "account",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "MaximumPasswordAge",
+          "section": "computer",
+          "value": "0",
+          "winner": "Default Domain Policy"
+        },
+        {
+          "category": "secopt",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "Microsoft network client: Digitally sign communications (always)",
+          "section": "computer",
+          "value": "1",
+          "winner": "CORP Security Baseline"
+        },
+        {
+          "category": "secopt",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "Microsoft network server: Digitally sign communications (always)",
+          "section": "computer",
+          "value": "1",
+          "winner": "CORP Security Baseline"
+        },
+        {
+          "category": "account",
+          "linked_at": "corp.example",
+          "losers": [
+            {
+              "gpo": "Default Domain Policy",
+              "linked_at": "corp.example",
+              "value": "8",
+              "why": "'CORP Security Baseline' is linked Enforced at corp.example, so it cannot be overridden by 'Default Domain Policy'"
+            }
+          ],
+          "name": "MinimumPasswordLength",
+          "section": "computer",
+          "value": "14",
+          "winner": "CORP Security Baseline"
+        },
+        {
+          "category": "secopt",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "Network access: Do not allow anonymous enumeration of SAM accounts",
+          "section": "computer",
+          "value": "1",
+          "winner": "CORP Security Baseline"
+        },
+        {
+          "category": "secopt",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "Network access: Let Everyone permissions apply to anonymous users",
+          "section": "computer",
+          "value": "0",
+          "winner": "CORP Security Baseline"
+        },
+        {
+          "category": "secopt",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "Network security: Do not store LAN Manager hash value on next password change",
+          "section": "computer",
+          "value": "1",
+          "winner": "CORP Security Baseline"
+        },
+        {
+          "category": "secopt",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "Network security: LAN Manager authentication level",
+          "section": "computer",
+          "value": "5",
+          "winner": "CORP Security Baseline"
+        },
+        {
+          "category": "account",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "PasswordComplexity",
+          "section": "computer",
+          "value": "1",
+          "winner": "Default Domain Policy"
+        },
+        {
+          "category": "registry",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "WDigest authentication (UseLogonCredential)",
+          "section": "computer",
+          "value": "0",
+          "winner": "CORP Security Baseline"
+        }
+      ],
+      "skipped": [],
+      "som": "corp.example"
+    },
+    {
+      "block_inheritance": false,
+      "local_admins": [],
+      "precedence": [
+        {
+          "enforced": true,
+          "gpo": "CORP Security Baseline",
+          "link_order": 1,
+          "linked_at": "corp.example",
+          "rank": 1
+        },
+        {
+          "enforced": false,
+          "gpo": "Default Domain Controllers Policy",
+          "link_order": 1,
+          "linked_at": "corp.example/Domain Controllers",
+          "rank": 2
+        },
+        {
+          "enforced": false,
+          "gpo": "DC Hardening",
+          "link_order": 2,
+          "linked_at": "corp.example/Domain Controllers",
+          "rank": 3
+        },
+        {
+          "enforced": false,
+          "gpo": "Default Domain Policy",
+          "link_order": 2,
+          "linked_at": "corp.example",
+          "rank": 4
+        }
+      ],
+      "settings": [
+        {
+          "category": "auditsub",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "Audit Process Creation",
+          "section": "computer",
+          "value": "Success",
+          "winner": "CORP Security Baseline"
+        },
+        {
+          "category": "audit",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "AuditAccountLogon",
+          "section": "computer",
+          "value": "Success",
+          "winner": "Default Domain Policy"
+        },
+        {
+          "category": "audit",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "AuditLogonEvents",
+          "section": "computer",
+          "value": "Success and Failure",
+          "winner": "Default Domain Policy"
+        },
+        {
+          "category": "audit",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "AuditPolicyChange",
+          "section": "computer",
+          "value": "Success",
+          "winner": "Default Domain Policy"
+        },
+        {
+          "category": "audit",
+          "linked_at": "corp.example/Domain Controllers",
+          "losers": [],
+          "name": "AuditPrivilegeUse",
+          "section": "computer",
+          "value": "Success and Failure",
+          "winner": "DC Hardening"
+        },
+        {
+          "category": "account",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "ClearTextPassword",
+          "section": "computer",
+          "value": "0",
+          "winner": "Default Domain Policy"
+        },
+        {
+          "category": "secopt",
+          "linked_at": "corp.example/Domain Controllers",
+          "losers": [
+            {
+              "gpo": "DC Hardening",
+              "linked_at": "corp.example/Domain Controllers",
+              "value": "2",
+              "why": "both are linked at corp.example/Domain Controllers; link order 1 beats link order 2"
+            }
+          ],
+          "name": "Domain controller: LDAP server signing requirements",
+          "section": "computer",
+          "value": "1",
+          "winner": "Default Domain Controllers Policy"
+        },
+        {
+          "category": "account",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "LockoutBadCount",
+          "section": "computer",
+          "value": "0",
+          "winner": "Default Domain Policy"
+        },
+        {
+          "category": "registry",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "LSA protection (RunAsPPL)",
+          "section": "computer",
+          "value": "1",
+          "winner": "CORP Security Baseline"
+        },
+        {
+          "category": "account",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "MaximumPasswordAge",
+          "section": "computer",
+          "value": "0",
+          "winner": "Default Domain Policy"
+        },
+        {
+          "category": "secopt",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "Microsoft network client: Digitally sign communications (always)",
+          "section": "computer",
+          "value": "1",
+          "winner": "CORP Security Baseline"
+        },
+        {
+          "category": "secopt",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "Microsoft network server: Digitally sign communications (always)",
+          "section": "computer",
+          "value": "1",
+          "winner": "CORP Security Baseline"
+        },
+        {
+          "category": "account",
+          "linked_at": "corp.example",
+          "losers": [
+            {
+              "gpo": "Default Domain Policy",
+              "linked_at": "corp.example",
+              "value": "8",
+              "why": "'CORP Security Baseline' is linked Enforced at corp.example, so it cannot be overridden by 'Default Domain Policy'"
+            }
+          ],
+          "name": "MinimumPasswordLength",
+          "section": "computer",
+          "value": "14",
+          "winner": "CORP Security Baseline"
+        },
+        {
+          "category": "secopt",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "Network access: Do not allow anonymous enumeration of SAM accounts",
+          "section": "computer",
+          "value": "1",
+          "winner": "CORP Security Baseline"
+        },
+        {
+          "category": "secopt",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "Network access: Let Everyone permissions apply to anonymous users",
+          "section": "computer",
+          "value": "0",
+          "winner": "CORP Security Baseline"
+        },
+        {
+          "category": "secopt",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "Network security: Do not store LAN Manager hash value on next password change",
+          "section": "computer",
+          "value": "1",
+          "winner": "CORP Security Baseline"
+        },
+        {
+          "category": "secopt",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "Network security: LAN Manager authentication level",
+          "section": "computer",
+          "value": "5",
+          "winner": "CORP Security Baseline"
+        },
+        {
+          "category": "account",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "PasswordComplexity",
+          "section": "computer",
+          "value": "1",
+          "winner": "Default Domain Policy"
+        },
+        {
+          "category": "right",
+          "linked_at": "corp.example/Domain Controllers",
+          "losers": [],
+          "name": "SeBackupPrivilege",
+          "section": "computer",
+          "value": "BUILTIN\\Administrators, BUILTIN\\Backup Operators",
+          "winner": "Default Domain Controllers Policy"
+        },
+        {
+          "category": "right",
+          "linked_at": "corp.example/Domain Controllers",
+          "losers": [],
+          "name": "SeInteractiveLogonRight",
+          "section": "computer",
+          "value": "BUILTIN\\Administrators, BUILTIN\\Backup Operators, CORP\\Domain Users",
+          "winner": "Default Domain Controllers Policy"
+        },
+        {
+          "category": "registry",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "WDigest authentication (UseLogonCredential)",
+          "section": "computer",
+          "value": "0",
+          "winner": "CORP Security Baseline"
+        }
+      ],
+      "skipped": [],
+      "som": "corp.example/Domain Controllers"
+    },
+    {
+      "block_inheritance": false,
+      "local_admins": [],
+      "precedence": [
+        {
+          "enforced": true,
+          "gpo": "CORP Security Baseline",
+          "link_order": 1,
+          "linked_at": "corp.example",
+          "rank": 1
+        },
+        {
+          "enforced": false,
+          "gpo": "Server Baseline",
+          "link_order": 1,
+          "linked_at": "corp.example/Servers",
+          "rank": 2
+        },
+        {
+          "enforced": false,
+          "gpo": "Retired Pilot",
+          "link_order": 2,
+          "linked_at": "corp.example/Servers",
+          "rank": 3
+        },
+        {
+          "enforced": false,
+          "gpo": "Default Domain Policy",
+          "link_order": 2,
+          "linked_at": "corp.example",
+          "rank": 4
+        }
+      ],
+      "settings": [
+        {
+          "category": "auditsub",
+          "linked_at": "corp.example",
+          "losers": [
+            {
+              "gpo": "Server Baseline",
+              "linked_at": "corp.example/Servers",
+              "value": "No auditing",
+              "why": "'CORP Security Baseline' is linked Enforced at corp.example, so it cannot be overridden by 'Server Baseline'"
+            }
+          ],
+          "name": "Audit Process Creation",
+          "section": "computer",
+          "value": "Success",
+          "winner": "CORP Security Baseline"
+        },
+        {
+          "category": "audit",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "AuditAccountLogon",
+          "section": "computer",
+          "value": "Success",
+          "winner": "Default Domain Policy"
+        },
+        {
+          "category": "audit",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "AuditLogonEvents",
+          "section": "computer",
+          "value": "Success and Failure",
+          "winner": "Default Domain Policy"
+        },
+        {
+          "category": "audit",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "AuditPolicyChange",
+          "section": "computer",
+          "value": "Success",
+          "winner": "Default Domain Policy"
+        },
+        {
+          "category": "account",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "ClearTextPassword",
+          "section": "computer",
+          "value": "0",
+          "winner": "Default Domain Policy"
+        },
+        {
+          "category": "registry",
+          "linked_at": "corp.example/Servers",
+          "losers": [],
+          "name": "HKLM\\Software\\Policies\\CorpExample\\AppGateway\\AllowedHosts",
+          "section": "computer",
+          "value": "app01.corp.example, app02.corp.example",
+          "winner": "Server Baseline"
+        },
+        {
+          "category": "registry",
+          "linked_at": "corp.example/Servers",
+          "losers": [],
+          "name": "HKLM\\Software\\Policies\\CorpExample\\AppGateway\\BannerText",
+          "section": "computer",
+          "value": "Authorized use only",
+          "winner": "Server Baseline"
+        },
+        {
+          "category": "registry",
+          "linked_at": "corp.example/Servers",
+          "losers": [],
+          "name": "HKLM\\Software\\Policies\\CorpExample\\AppGateway\\QuotaBytes",
+          "section": "computer",
+          "value": "10737418240",
+          "winner": "Server Baseline"
+        },
+        {
+          "category": "registry",
+          "linked_at": "corp.example/Servers",
+          "losers": [],
+          "name": "HKLM\\Software\\Policies\\Microsoft\\Windows NT\\DNSClient\\EnableMulticast",
+          "section": "computer",
+          "value": "0",
+          "winner": "Server Baseline"
+        },
+        {
+          "category": "registry",
+          "linked_at": "corp.example/Servers",
+          "losers": [],
+          "name": "HKLM\\Software\\Policies\\Microsoft\\Windows\\EventLog\\Security\\MaxSize",
+          "section": "computer",
+          "value": "196608",
+          "winner": "Server Baseline"
+        },
+        {
+          "category": "registry",
+          "linked_at": "corp.example/Servers",
+          "losers": [],
+          "name": "HKLM\\Software\\Policies\\Microsoft\\Windows\\Explorer\\NoAutoplayfornonVolume",
+          "section": "computer",
+          "value": "(deleted)",
+          "winner": "Server Baseline"
+        },
+        {
+          "category": "account",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "LockoutBadCount",
+          "section": "computer",
+          "value": "0",
+          "winner": "Default Domain Policy"
+        },
+        {
+          "category": "registry",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "LSA protection (RunAsPPL)",
+          "section": "computer",
+          "value": "1",
+          "winner": "CORP Security Baseline"
+        },
+        {
+          "category": "account",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "MaximumPasswordAge",
+          "section": "computer",
+          "value": "0",
+          "winner": "Default Domain Policy"
+        },
+        {
+          "category": "secopt",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "Microsoft network client: Digitally sign communications (always)",
+          "section": "computer",
+          "value": "1",
+          "winner": "CORP Security Baseline"
+        },
+        {
+          "category": "secopt",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "Microsoft network server: Digitally sign communications (always)",
+          "section": "computer",
+          "value": "1",
+          "winner": "CORP Security Baseline"
+        },
+        {
+          "category": "account",
+          "linked_at": "corp.example",
+          "losers": [
+            {
+              "gpo": "Default Domain Policy",
+              "linked_at": "corp.example",
+              "value": "8",
+              "why": "'CORP Security Baseline' is linked Enforced at corp.example, so it cannot be overridden by 'Default Domain Policy'"
+            }
+          ],
+          "name": "MinimumPasswordLength",
+          "section": "computer",
+          "value": "14",
+          "winner": "CORP Security Baseline"
+        },
+        {
+          "category": "secopt",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "Network access: Do not allow anonymous enumeration of SAM accounts",
+          "section": "computer",
+          "value": "1",
+          "winner": "CORP Security Baseline"
+        },
+        {
+          "category": "secopt",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "Network access: Let Everyone permissions apply to anonymous users",
+          "section": "computer",
+          "value": "0",
+          "winner": "CORP Security Baseline"
+        },
+        {
+          "category": "secopt",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "Network security: Do not store LAN Manager hash value on next password change",
+          "section": "computer",
+          "value": "1",
+          "winner": "CORP Security Baseline"
+        },
+        {
+          "category": "secopt",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "Network security: LAN Manager authentication level",
+          "section": "computer",
+          "value": "5",
+          "winner": "CORP Security Baseline"
+        },
+        {
+          "category": "account",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "PasswordComplexity",
+          "section": "computer",
+          "value": "1",
+          "winner": "Default Domain Policy"
+        },
+        {
+          "category": "right",
+          "linked_at": "corp.example/Servers",
+          "losers": [],
+          "name": "SeBackupPrivilege",
+          "section": "computer",
+          "value": "BUILTIN\\Backup Operators",
+          "winner": "Server Baseline"
+        },
+        {
+          "category": "right",
+          "linked_at": "corp.example/Servers",
+          "losers": [],
+          "name": "SeDebugPrivilege",
+          "section": "computer",
+          "value": "BUILTIN\\Administrators, CORP\\Domain Users",
+          "winner": "Server Baseline"
+        },
+        {
+          "category": "registry",
+          "linked_at": "corp.example",
+          "losers": [
+            {
+              "gpo": "Server Baseline",
+              "linked_at": "corp.example/Servers",
+              "value": "1",
+              "why": "'CORP Security Baseline' is linked Enforced at corp.example, so it cannot be overridden by 'Server Baseline'"
+            }
+          ],
+          "name": "WDigest authentication (UseLogonCredential)",
+          "section": "computer",
+          "value": "0",
+          "winner": "CORP Security Baseline"
+        }
+      ],
+      "skipped": [],
+      "som": "corp.example/Servers"
+    },
+    {
+      "block_inheritance": false,
+      "local_admins": [
+        {
+          "member": "Authenticated Users",
+          "via": [
+            "Legacy App Compat"
+          ]
+        },
+        {
+          "member": "Domain Admins",
+          "via": [
+            "Legacy App Compat"
+          ]
+        }
+      ],
+      "precedence": [
+        {
+          "enforced": true,
+          "gpo": "CORP Security Baseline",
+          "link_order": 1,
+          "linked_at": "corp.example",
+          "rank": 1
+        },
+        {
+          "enforced": false,
+          "gpo": "Legacy App Compat",
+          "link_order": 1,
+          "linked_at": "corp.example/Servers/Legacy",
+          "rank": 2
+        },
+        {
+          "enforced": false,
+          "gpo": "Server Baseline",
+          "link_order": 1,
+          "linked_at": "corp.example/Servers",
+          "rank": 3
+        },
+        {
+          "enforced": false,
+          "gpo": "Retired Pilot",
+          "link_order": 2,
+          "linked_at": "corp.example/Servers",
+          "rank": 4
+        },
+        {
+          "enforced": false,
+          "gpo": "Default Domain Policy",
+          "link_order": 2,
+          "linked_at": "corp.example",
+          "rank": 5
+        }
+      ],
+      "settings": [
+        {
+          "category": "auditsub",
+          "linked_at": "corp.example",
+          "losers": [
+            {
+              "gpo": "Server Baseline",
+              "linked_at": "corp.example/Servers",
+              "value": "No auditing",
+              "why": "'CORP Security Baseline' is linked Enforced at corp.example, so it cannot be overridden by 'Server Baseline'"
+            }
+          ],
+          "name": "Audit Process Creation",
+          "section": "computer",
+          "value": "Success",
+          "winner": "CORP Security Baseline"
+        },
+        {
+          "category": "audit",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "AuditAccountLogon",
+          "section": "computer",
+          "value": "Success",
+          "winner": "Default Domain Policy"
+        },
+        {
+          "category": "audit",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "AuditLogonEvents",
+          "section": "computer",
+          "value": "Success and Failure",
+          "winner": "Default Domain Policy"
+        },
+        {
+          "category": "audit",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "AuditPolicyChange",
+          "section": "computer",
+          "value": "Success",
+          "winner": "Default Domain Policy"
+        },
+        {
+          "category": "account",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "ClearTextPassword",
+          "section": "computer",
+          "value": "0",
+          "winner": "Default Domain Policy"
+        },
+        {
+          "category": "registry",
+          "linked_at": "corp.example/Servers",
+          "losers": [],
+          "name": "HKLM\\Software\\Policies\\CorpExample\\AppGateway\\AllowedHosts",
+          "section": "computer",
+          "value": "app01.corp.example, app02.corp.example",
+          "winner": "Server Baseline"
+        },
+        {
+          "category": "registry",
+          "linked_at": "corp.example/Servers",
+          "losers": [],
+          "name": "HKLM\\Software\\Policies\\CorpExample\\AppGateway\\BannerText",
+          "section": "computer",
+          "value": "Authorized use only",
+          "winner": "Server Baseline"
+        },
+        {
+          "category": "registry",
+          "linked_at": "corp.example/Servers",
+          "losers": [],
+          "name": "HKLM\\Software\\Policies\\CorpExample\\AppGateway\\QuotaBytes",
+          "section": "computer",
+          "value": "10737418240",
+          "winner": "Server Baseline"
+        },
+        {
+          "category": "registry",
+          "linked_at": "corp.example/Servers",
+          "losers": [],
+          "name": "HKLM\\Software\\Policies\\Microsoft\\Windows NT\\DNSClient\\EnableMulticast",
+          "section": "computer",
+          "value": "0",
+          "winner": "Server Baseline"
+        },
+        {
+          "category": "registry",
+          "linked_at": "corp.example/Servers",
+          "losers": [],
+          "name": "HKLM\\Software\\Policies\\Microsoft\\Windows\\EventLog\\Security\\MaxSize",
+          "section": "computer",
+          "value": "196608",
+          "winner": "Server Baseline"
+        },
+        {
+          "category": "registry",
+          "linked_at": "corp.example/Servers",
+          "losers": [],
+          "name": "HKLM\\Software\\Policies\\Microsoft\\Windows\\Explorer\\NoAutoplayfornonVolume",
+          "section": "computer",
+          "value": "(deleted)",
+          "winner": "Server Baseline"
+        },
+        {
+          "category": "account",
+          "linked_at": "corp.example/Servers/Legacy",
+          "losers": [
+            {
+              "gpo": "Default Domain Policy",
+              "linked_at": "corp.example",
+              "value": "0",
+              "why": "'Legacy App Compat' is linked closer to the target (corp.example/Servers/Legacy) and is applied after 'Default Domain Policy' at corp.example"
+            }
+          ],
+          "name": "LockoutBadCount",
+          "section": "computer",
+          "value": "50",
+          "winner": "Legacy App Compat"
+        },
+        {
+          "category": "registry",
+          "linked_at": "corp.example",
+          "losers": [
+            {
+              "gpo": "Legacy App Compat",
+              "linked_at": "corp.example/Servers/Legacy",
+              "value": "0",
+              "why": "'CORP Security Baseline' is linked Enforced at corp.example, so it cannot be overridden by 'Legacy App Compat'"
+            }
+          ],
+          "name": "LSA protection (RunAsPPL)",
+          "section": "computer",
+          "value": "1",
+          "winner": "CORP Security Baseline"
+        },
+        {
+          "category": "sysaccess",
+          "linked_at": "corp.example/Servers/Legacy",
+          "losers": [],
+          "name": "LSAAnonymousNameLookup",
+          "section": "computer",
+          "value": "1",
+          "winner": "Legacy App Compat"
+        },
+        {
+          "category": "account",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "MaximumPasswordAge",
+          "section": "computer",
+          "value": "0",
+          "winner": "Default Domain Policy"
+        },
+        {
+          "category": "secopt",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "Microsoft network client: Digitally sign communications (always)",
+          "section": "computer",
+          "value": "1",
+          "winner": "CORP Security Baseline"
+        },
+        {
+          "category": "secopt",
+          "linked_at": "corp.example",
+          "losers": [
+            {
+              "gpo": "Legacy App Compat",
+              "linked_at": "corp.example/Servers/Legacy",
+              "value": "0",
+              "why": "'CORP Security Baseline' is linked Enforced at corp.example, so it cannot be overridden by 'Legacy App Compat'"
+            }
+          ],
+          "name": "Microsoft network server: Digitally sign communications (always)",
+          "section": "computer",
+          "value": "1",
+          "winner": "CORP Security Baseline"
+        },
+        {
+          "category": "account",
+          "linked_at": "corp.example",
+          "losers": [
+            {
+              "gpo": "Default Domain Policy",
+              "linked_at": "corp.example",
+              "value": "8",
+              "why": "'CORP Security Baseline' is linked Enforced at corp.example, so it cannot be overridden by 'Default Domain Policy'"
+            }
+          ],
+          "name": "MinimumPasswordLength",
+          "section": "computer",
+          "value": "14",
+          "winner": "CORP Security Baseline"
+        },
+        {
+          "category": "secopt",
+          "linked_at": "corp.example",
+          "losers": [
+            {
+              "gpo": "Legacy App Compat",
+              "linked_at": "corp.example/Servers/Legacy",
+              "value": "0",
+              "why": "'CORP Security Baseline' is linked Enforced at corp.example, so it cannot be overridden by 'Legacy App Compat'"
+            }
+          ],
+          "name": "Network access: Do not allow anonymous enumeration of SAM accounts",
+          "section": "computer",
+          "value": "1",
+          "winner": "CORP Security Baseline"
+        },
+        {
+          "category": "secopt",
+          "linked_at": "corp.example/Servers/Legacy",
+          "losers": [],
+          "name": "Network access: Do not allow anonymous enumeration of SAM accounts and shares",
+          "section": "computer",
+          "value": "0",
+          "winner": "Legacy App Compat"
+        },
+        {
+          "category": "secopt",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "Network access: Let Everyone permissions apply to anonymous users",
+          "section": "computer",
+          "value": "0",
+          "winner": "CORP Security Baseline"
+        },
+        {
+          "category": "secopt",
+          "linked_at": "corp.example",
+          "losers": [
+            {
+              "gpo": "Legacy App Compat",
+              "linked_at": "corp.example/Servers/Legacy",
+              "value": "0",
+              "why": "'CORP Security Baseline' is linked Enforced at corp.example, so it cannot be overridden by 'Legacy App Compat'"
+            }
+          ],
+          "name": "Network security: Do not store LAN Manager hash value on next password change",
+          "section": "computer",
+          "value": "1",
+          "winner": "CORP Security Baseline"
+        },
+        {
+          "category": "secopt",
+          "linked_at": "corp.example",
+          "losers": [
+            {
+              "gpo": "Legacy App Compat",
+              "linked_at": "corp.example/Servers/Legacy",
+              "value": "1",
+              "why": "'CORP Security Baseline' is linked Enforced at corp.example, so it cannot be overridden by 'Legacy App Compat'"
+            }
+          ],
+          "name": "Network security: LAN Manager authentication level",
+          "section": "computer",
+          "value": "5",
+          "winner": "CORP Security Baseline"
+        },
+        {
+          "category": "account",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "PasswordComplexity",
+          "section": "computer",
+          "value": "1",
+          "winner": "Default Domain Policy"
+        },
+        {
+          "category": "group",
+          "linked_at": "corp.example/Servers/Legacy",
+          "losers": [],
+          "name": "Restricted group: Administrators",
+          "section": "computer",
+          "value": "Authenticated Users, Domain Admins",
+          "winner": "Legacy App Compat"
+        },
+        {
+          "category": "right",
+          "linked_at": "corp.example/Servers",
+          "losers": [],
+          "name": "SeBackupPrivilege",
+          "section": "computer",
+          "value": "BUILTIN\\Backup Operators",
+          "winner": "Server Baseline"
+        },
+        {
+          "category": "right",
+          "linked_at": "corp.example/Servers",
+          "losers": [],
+          "name": "SeDebugPrivilege",
+          "section": "computer",
+          "value": "BUILTIN\\Administrators, CORP\\Domain Users",
+          "winner": "Server Baseline"
+        },
+        {
+          "category": "right",
+          "linked_at": "corp.example/Servers/Legacy",
+          "losers": [],
+          "name": "SeImpersonatePrivilege",
+          "section": "computer",
+          "value": "Everyone, Local Service, Network Service, Service",
+          "winner": "Legacy App Compat"
+        },
+        {
+          "category": "secopt",
+          "linked_at": "corp.example/Servers/Legacy",
+          "losers": [],
+          "name": "SMBv1 server (LanmanServer SMB1)",
+          "section": "computer",
+          "value": "1",
+          "winner": "Legacy App Compat"
+        },
+        {
+          "category": "registry",
+          "linked_at": "corp.example",
+          "losers": [
+            {
+              "gpo": "Server Baseline",
+              "linked_at": "corp.example/Servers",
+              "value": "1",
+              "why": "'CORP Security Baseline' is linked Enforced at corp.example, so it cannot be overridden by 'Server Baseline'"
+            }
+          ],
+          "name": "WDigest authentication (UseLogonCredential)",
+          "section": "computer",
+          "value": "0",
+          "winner": "CORP Security Baseline"
+        }
+      ],
+      "skipped": [],
+      "som": "corp.example/Servers/Legacy"
+    },
+    {
+      "block_inheritance": false,
+      "local_admins": [
+        {
+          "member": "CORP\\Desktop Support",
+          "via": [
+            "Helpdesk Local Admin"
+          ]
+        },
+        {
+          "member": "CORP\\Domain Admins",
+          "via": [
+            "Workstation Baseline"
+          ]
+        },
+        {
+          "member": "CORP\\Domain Users",
+          "via": [
+            "Helpdesk Local Admin"
+          ]
+        },
+        {
+          "member": "CORP\\Field Techs",
+          "via": [
+            "Helpdesk Local Admin"
+          ]
+        },
+        {
+          "member": "CORP\\Helpdesk",
+          "via": [
+            "Helpdesk Local Admin"
+          ]
+        },
+        {
+          "member": "CORP\\Workstation Admins",
+          "via": [
+            "Workstation Baseline"
+          ]
+        }
+      ],
+      "precedence": [
+        {
+          "enforced": true,
+          "gpo": "CORP Security Baseline",
+          "link_order": 1,
+          "linked_at": "corp.example",
+          "rank": 1
+        },
+        {
+          "enforced": false,
+          "gpo": "Helpdesk Local Admin",
+          "link_order": 1,
+          "linked_at": "corp.example/Workstations",
+          "rank": 2
+        },
+        {
+          "enforced": false,
+          "gpo": "Workstation Baseline",
+          "link_order": 2,
+          "linked_at": "corp.example/Workstations",
+          "rank": 3
+        },
+        {
+          "enforced": false,
+          "gpo": "Default Domain Policy",
+          "link_order": 2,
+          "linked_at": "corp.example",
+          "rank": 4
+        }
+      ],
+      "settings": [
+        {
+          "category": "auditsub",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "Audit Process Creation",
+          "section": "computer",
+          "value": "Success",
+          "winner": "CORP Security Baseline"
+        },
+        {
+          "category": "audit",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "AuditAccountLogon",
+          "section": "computer",
+          "value": "Success",
+          "winner": "Default Domain Policy"
+        },
+        {
+          "category": "audit",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "AuditLogonEvents",
+          "section": "computer",
+          "value": "Success and Failure",
+          "winner": "Default Domain Policy"
+        },
+        {
+          "category": "audit",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "AuditPolicyChange",
+          "section": "computer",
+          "value": "Success",
+          "winner": "Default Domain Policy"
+        },
+        {
+          "category": "account",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "ClearTextPassword",
+          "section": "computer",
+          "value": "0",
+          "winner": "Default Domain Policy"
+        },
+        {
+          "category": "account",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "LockoutBadCount",
+          "section": "computer",
+          "value": "0",
+          "winner": "Default Domain Policy"
+        },
+        {
+          "category": "registry",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "LSA protection (RunAsPPL)",
+          "section": "computer",
+          "value": "1",
+          "winner": "CORP Security Baseline"
+        },
+        {
+          "category": "account",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "MaximumPasswordAge",
+          "section": "computer",
+          "value": "0",
+          "winner": "Default Domain Policy"
+        },
+        {
+          "category": "secopt",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "Microsoft network client: Digitally sign communications (always)",
+          "section": "computer",
+          "value": "1",
+          "winner": "CORP Security Baseline"
+        },
+        {
+          "category": "secopt",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "Microsoft network server: Digitally sign communications (always)",
+          "section": "computer",
+          "value": "1",
+          "winner": "CORP Security Baseline"
+        },
+        {
+          "category": "account",
+          "linked_at": "corp.example",
+          "losers": [
+            {
+              "gpo": "Default Domain Policy",
+              "linked_at": "corp.example",
+              "value": "8",
+              "why": "'CORP Security Baseline' is linked Enforced at corp.example, so it cannot be overridden by 'Default Domain Policy'"
+            }
+          ],
+          "name": "MinimumPasswordLength",
+          "section": "computer",
+          "value": "14",
+          "winner": "CORP Security Baseline"
+        },
+        {
+          "category": "secopt",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "Network access: Do not allow anonymous enumeration of SAM accounts",
+          "section": "computer",
+          "value": "1",
+          "winner": "CORP Security Baseline"
+        },
+        {
+          "category": "secopt",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "Network access: Let Everyone permissions apply to anonymous users",
+          "section": "computer",
+          "value": "0",
+          "winner": "CORP Security Baseline"
+        },
+        {
+          "category": "secopt",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "Network security: Do not store LAN Manager hash value on next password change",
+          "section": "computer",
+          "value": "1",
+          "winner": "CORP Security Baseline"
+        },
+        {
+          "category": "secopt",
+          "linked_at": "corp.example",
+          "losers": [
+            {
+              "gpo": "Workstation Baseline",
+              "linked_at": "corp.example/Workstations",
+              "value": "3",
+              "why": "'CORP Security Baseline' is linked Enforced at corp.example, so it cannot be overridden by 'Workstation Baseline'"
+            }
+          ],
+          "name": "Network security: LAN Manager authentication level",
+          "section": "computer",
+          "value": "5",
+          "winner": "CORP Security Baseline"
+        },
+        {
+          "category": "account",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "PasswordComplexity",
+          "section": "computer",
+          "value": "1",
+          "winner": "Default Domain Policy"
+        },
+        {
+          "category": "group",
+          "linked_at": "corp.example/Workstations",
+          "losers": [],
+          "name": "Preference group: Administrators (add members)",
+          "section": "computer",
+          "value": "CORP\\Desktop Support, CORP\\Domain Users, CORP\\Field Techs, CORP\\Helpdesk",
+          "winner": "Helpdesk Local Admin"
+        },
+        {
+          "category": "group",
+          "linked_at": "corp.example/Workstations",
+          "losers": [],
+          "name": "Restricted group: BUILTIN\\Administrators",
+          "section": "computer",
+          "value": "CORP\\Domain Admins, CORP\\Workstation Admins",
+          "winner": "Workstation Baseline"
+        },
+        {
+          "category": "secopt",
+          "linked_at": "corp.example/Workstations",
+          "losers": [],
+          "name": "SMBv1 server (LanmanServer SMB1)",
+          "section": "computer",
+          "value": "0",
+          "winner": "Workstation Baseline"
+        },
+        {
+          "category": "registry",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "WDigest authentication (UseLogonCredential)",
+          "section": "computer",
+          "value": "0",
+          "winner": "CORP Security Baseline"
+        },
+        {
+          "category": "policy",
+          "linked_at": "corp.example/Workstations",
+          "losers": [],
+          "name": "Windows Components/BitLocker Drive Encryption/Require additional authentication at startup",
+          "section": "computer",
+          "value": "Enabled",
+          "winner": "Workstation Baseline"
+        }
+      ],
+      "skipped": [
+        {
+          "gpo": "Empty Test GPO",
+          "linked_at": "corp.example/Workstations",
+          "reason": "link disabled"
+        }
+      ],
+      "som": "corp.example/Workstations"
+    },
+    {
+      "block_inheritance": true,
+      "local_admins": [],
+      "precedence": [
+        {
+          "enforced": true,
+          "gpo": "CORP Security Baseline",
+          "link_order": 1,
+          "linked_at": "corp.example",
+          "rank": 1
+        },
+        {
+          "enforced": false,
+          "gpo": "Kiosk Lockdown",
+          "link_order": 1,
+          "linked_at": "corp.example/Workstations/Kiosks",
+          "rank": 2
+        }
+      ],
+      "settings": [
+        {
+          "category": "auditsub",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "Audit Process Creation",
+          "section": "computer",
+          "value": "Success",
+          "winner": "CORP Security Baseline"
+        },
+        {
+          "category": "registry",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "LSA protection (RunAsPPL)",
+          "section": "computer",
+          "value": "1",
+          "winner": "CORP Security Baseline"
+        },
+        {
+          "category": "secopt",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "Microsoft network client: Digitally sign communications (always)",
+          "section": "computer",
+          "value": "1",
+          "winner": "CORP Security Baseline"
+        },
+        {
+          "category": "secopt",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "Microsoft network server: Digitally sign communications (always)",
+          "section": "computer",
+          "value": "1",
+          "winner": "CORP Security Baseline"
+        },
+        {
+          "category": "account",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "MinimumPasswordLength",
+          "section": "computer",
+          "value": "14",
+          "winner": "CORP Security Baseline"
+        },
+        {
+          "category": "secopt",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "Network access: Do not allow anonymous enumeration of SAM accounts",
+          "section": "computer",
+          "value": "1",
+          "winner": "CORP Security Baseline"
+        },
+        {
+          "category": "secopt",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "Network access: Let Everyone permissions apply to anonymous users",
+          "section": "computer",
+          "value": "0",
+          "winner": "CORP Security Baseline"
+        },
+        {
+          "category": "secopt",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "Network security: Do not store LAN Manager hash value on next password change",
+          "section": "computer",
+          "value": "1",
+          "winner": "CORP Security Baseline"
+        },
+        {
+          "category": "secopt",
+          "linked_at": "corp.example",
+          "losers": [
+            {
+              "gpo": "Kiosk Lockdown",
+              "linked_at": "corp.example/Workstations/Kiosks",
+              "value": "2",
+              "why": "'CORP Security Baseline' is linked Enforced at corp.example, so it cannot be overridden by 'Kiosk Lockdown'"
+            }
+          ],
+          "name": "Network security: LAN Manager authentication level",
+          "section": "computer",
+          "value": "5",
+          "winner": "CORP Security Baseline"
+        },
+        {
+          "category": "registry",
+          "linked_at": "corp.example",
+          "losers": [],
+          "name": "WDigest authentication (UseLogonCredential)",
+          "section": "computer",
+          "value": "0",
+          "winner": "CORP Security Baseline"
+        }
+      ],
+      "skipped": [
+        {
+          "gpo": "Default Domain Policy",
+          "linked_at": "corp.example",
+          "reason": "blocked by Block Inheritance at corp.example/workstations/kiosks"
+        },
+        {
+          "gpo": "Workstation Baseline",
+          "linked_at": "corp.example/Workstations",
+          "reason": "blocked by Block Inheritance at corp.example/workstations/kiosks"
+        },
+        {
+          "gpo": "Helpdesk Local Admin",
+          "linked_at": "corp.example/Workstations",
+          "reason": "blocked by Block Inheritance at corp.example/workstations/kiosks"
+        },
+        {
+          "gpo": "Empty Test GPO",
+          "linked_at": "corp.example/Workstations",
+          "reason": "link disabled"
+        }
+      ],
+      "som": "corp.example/Workstations/Kiosks"
+    }
+  ],
+  "summary": {
+    "by_severity": {
+      "critical": 0,
+      "high": 11,
+      "info": 3,
+      "low": 24,
+      "medium": 8
+    },
+    "conflicts": 12,
+    "findings": 46,
+    "gpos": 12,
+    "soms": 6
+  },
+  "tool": "gpo-lint",
+  "version": "0.1.0",
+  "warnings": []
+}
