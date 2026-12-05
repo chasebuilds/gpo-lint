@@ -200,6 +200,11 @@ python docs/screenshots.py        # headless Edge or Chromium
 
 The demo `GptTmpl.inf` is UTF-16LE with CRLF line ends, and `.gitattributes` marks `*.inf` as `-text` and `*.pol` as binary so checkouts keep the bytes; a test compares the committed files with the generator output byte for byte.
 
+## Related projects
+
+- [ldap-lint](https://github.com/chasebuilds/ldap-lint): offline Active Directory export auditor
+- [win-baseline](https://github.com/chasebuilds/win-baseline): Windows hardening baseline comparator
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
